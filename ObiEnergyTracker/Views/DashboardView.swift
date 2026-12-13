@@ -81,7 +81,7 @@ struct RangeControls: View {
                        displayedComponents: .date)
 
             Picker("Range", selection: $preset) {
-                ForEach(RangePreset.allCases) { Text($0.rawValue).tag($0) }
+                ForEach(RangePreset.allCases) { Text($0.title).tag($0) }
             }
             .pickerStyle(.segmented)
             .labelsHidden()
@@ -183,7 +183,8 @@ struct StatusCardView: View {
                     StatusItem(title: "Meter reading", value: latest.map { Formatters.kwh($0.meterReadingKwh) } ?? "–")
                     StatusItem(title: "Feed-in", value: latest?.feedInKwh.map(Formatters.kwh) ?? "–")
                     StatusItem(title: "Status") {
-                        Label(isOnline.map { $0 ? "Online" : "Offline" } ?? "Unknown", systemImage: "circle.fill")
+                        Label(isOnline.map { $0 ? String(localized: "Online") : String(localized: "Offline") } ?? String(localized: "Unknown"),
+                              systemImage: "circle.fill")
                             .foregroundStyle(isOnline == true ? .green : (isOnline == false ? .red : .secondary))
                     }
                     StatusItem(title: "Battery", value: battery.map { "\(Int($0.rounded())) %" } ?? "–")
@@ -218,10 +219,10 @@ struct StatusCardView: View {
 }
 
 private struct StatusItem<Content: View>: View {
-    let title: String
+    let title: LocalizedStringKey
     @ViewBuilder let content: Content
 
-    init(title: String, @ViewBuilder content: () -> Content) {
+    init(title: LocalizedStringKey, @ViewBuilder content: () -> Content) {
         self.title = title
         self.content = content()
     }
@@ -235,8 +236,8 @@ private struct StatusItem<Content: View>: View {
 }
 
 extension StatusItem where Content == Text {
-    init(title: String, value: String) {
-        self.init(title: title) { Text(value) }
+    init(title: LocalizedStringKey, value: String) {
+        self.init(title: title) { Text(verbatim: value) }
     }
 }
 

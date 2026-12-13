@@ -59,7 +59,7 @@ final class AppModel {
             container = try SwiftDataReadingStore.makeContainer(inMemory: isRunningTests)
         } catch {
             Log.store.error("Could not open the database: \(error.localizedDescription, privacy: .public)")
-            startupError = "Could not open the database; readings are kept in memory only. (\(error.localizedDescription))"
+            startupError = String(localized: "Could not open the database; readings are kept in memory only. (\(error.localizedDescription))")
             // An in-memory container for a single plain model cannot reasonably fail.
             container = try! SwiftDataReadingStore.makeContainer(inMemory: true)
         }
@@ -96,8 +96,8 @@ final class AppModel {
         try await auth.login()
         let status = try await api.fetchDeviceStatus()
         device = status
-        let online = status.isOnline.map { $0 ? "online" : "offline" } ?? "status unknown"
-        return "Connected. Bridge \(status.bridgeId), sensor \(status.deviceId) (\(online))."
+        let online = status.isOnline.map { $0 ? String(localized: "online") : String(localized: "offline") } ?? String(localized: "status unknown")
+        return String(localized: "Connected. Bridge \(status.bridgeId), sensor \(status.deviceId) (\(online)).")
     }
 
     /// Loads readings older than the oldest stored one, back to the start of `from`'s day.
@@ -120,8 +120,8 @@ final class AppModel {
                 let result = try await importer.importHistory(from: target, before: before, progress: onProgress)
                 let day = result.reachedDate.formatted(date: .abbreviated, time: .omitted)
                 self?.historyImport = .finished(result.stoppedAtEmptyHistory
-                    ? "Loaded \(result.inserted) readings. OBI has no data before about \(day)."
-                    : "Loaded \(result.inserted) readings back to \(day).")
+                    ? String(localized: "Loaded \(result.inserted) readings. OBI has no data before about \(day).")
+                    : String(localized: "Loaded \(result.inserted) readings back to \(day)."))
             } catch is CancellationError {
                 self?.historyImport = .idle
             } catch {

@@ -69,6 +69,14 @@ The tests use Swift Testing and a mocked `HTTPClient`; they never contact the re
 JWT decoding, deduplication, daily consumption, retry/backoff, CSV export, the API client (login,
 bridge discovery, re-login on 401 and on token expiry) and the polling window.
 
+## Localisation
+
+The UI is available in English and German. All UI text lives in the String Catalog
+`ObiEnergyTracker/Localizable.xcstrings` (the app name in `InfoPlist.xcstrings`). Building in
+Xcode adds new strings to the catalog automatically; translate them in Xcode's catalog editor.
+To try the German UI without changing the system language, add `-AppleLanguages (de)` under
+*Edit Scheme… → Run → Arguments*.
+
 ## App icon
 
 The icon is drawn in code by `tools/make_icon.swift`. To change it, edit the script and regenerate

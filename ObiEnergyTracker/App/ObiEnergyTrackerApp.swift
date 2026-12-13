@@ -6,7 +6,10 @@ struct ObiEnergyTrackerApp: App {
 
     init() {
         let model = AppModel.live()
-        model.start()
+        // Make macOS use the chosen UI language; if this launch has the wrong one, the app
+        // restarts itself once, so don't start polling in this instance.
+        let relaunching = !AppModel.isRunningTests && LanguageSettings().applyAtLaunch()
+        if !relaunching { model.start() }
         _model = State(initialValue: model)
     }
 
@@ -57,9 +60,9 @@ struct MenuBarContent: View {
 
     private var statusText: String {
         switch model.device?.isOnline ?? model.latestReading?.isOnline {
-        case true?: "Online"
-        case false?: "Offline"
-        case nil: "Unknown"
+        case true?: String(localized: "Online")
+        case false?: String(localized: "Offline")
+        case nil: String(localized: "Unknown")
         }
     }
 }

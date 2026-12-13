@@ -5,6 +5,15 @@ enum RangePreset: String, CaseIterable, Identifiable {
     case day = "Day", week = "7 Days", month = "Month", custom = "Custom"
 
     var id: String { rawValue }
+
+    var title: LocalizedStringResource {
+        switch self {
+        case .day: "Day"
+        case .week: "7 Days"
+        case .month: "Month"
+        case .custom: "Custom"
+        }
+    }
 }
 
 enum DateRangeCalculator {

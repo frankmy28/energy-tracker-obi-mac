@@ -15,6 +15,21 @@ struct SettingsView: View {
                     .textContentType(.password)
                 TextField("Country", text: $settings.country, prompt: Text("DE"))
             }
+            Section("Language") {
+                Picker("Language", selection: $viewModel.languagePreference) {
+                    ForEach(AppLanguage.allCases) { option in
+                        Text(verbatim: option == .system ? viewModel.systemLanguageLabel : option.displayName).tag(option)
+                    }
+                }
+                if viewModel.languageNeedsRestart {
+                    HStack {
+                        Text("The new language is used after a restart.")
+                            .font(.caption).foregroundStyle(.secondary)
+                        Spacer()
+                        Button("Restart now") { viewModel.restartForLanguage() }
+                    }
+                }
+            }
             Section("Polling") {
                 Stepper(value: $settings.pollInterval, in: SettingsStore.minimumPollInterval...3600, step: 60) {
                     Text("Every \(Int(settings.pollInterval)) seconds")

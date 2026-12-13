@@ -9,6 +9,32 @@ final class SettingsViewModel {
     }
 
     var passwordInput = ""
+    @ObservationIgnored let language: LanguageSettings
+    var languagePreference: AppLanguage {
+        didSet { language.preference = languagePreference }
+    }
+
+    init(language: LanguageSettings = LanguageSettings()) {
+        self.language = language
+        self.languagePreference = language.preference
+    }
+
+    /// The chosen language differs from the one this app instance is running in.
+    var languageNeedsRestart: Bool {
+        languagePreference.effectiveCode(systemLanguages: language.systemLanguages()) != LanguageSettings.activeCode
+    }
+
+    /// Picker label for the System option, e.g. "System (Deutsch)".
+    var systemLanguageLabel: String {
+        let code = AppLanguage.system.effectiveCode(systemLanguages: language.systemLanguages())
+        let name = (AppLanguage(rawValue: code) ?? .english).displayName
+        return "\(AppLanguage.system.displayName) (\(name))"
+    }
+
+    func restartForLanguage() {
+        LanguageSettings.relaunch(language: language.effectiveCode)
+    }
+
     private(set) var testState: TestState = .idle
     private(set) var saveError: String?
 

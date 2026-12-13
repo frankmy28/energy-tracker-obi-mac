@@ -38,13 +38,13 @@ enum APIError: Error, Equatable, LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .missingCredentials: "Email or password is missing. Open Settings to enter them."
-        case .invalidCredentials: "Login was rejected. Check email, password and country."
-        case .http(let status): "The server answered with HTTP \(status)."
-        case .invalidResponse: "The server sent an unexpected response."
-        case .decoding(let detail): "Could not read the server response (\(detail))."
-        case .noBridge: "No OBI bridge is linked to this account."
-        case .noSensor: "No sensor is linked to the OBI bridge."
+        case .missingCredentials: String(localized: "Email or password is missing. Open Settings to enter them.")
+        case .invalidCredentials: String(localized: "Login was rejected. Check email, password and country.")
+        case .http(let status): String(localized: "The server answered with HTTP \(status).")
+        case .invalidResponse: String(localized: "The server sent an unexpected response.")
+        case .decoding(let detail): String(localized: "Could not read the server response (\(detail)).")
+        case .noBridge: String(localized: "No OBI bridge is linked to this account.")
+        case .noSensor: String(localized: "No sensor is linked to the OBI bridge.")
         }
     }
 }

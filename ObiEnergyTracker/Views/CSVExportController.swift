@@ -13,10 +13,10 @@ enum CSVExportController {
         do {
             try CSVExporter.csv(for: readings).write(to: url, atomically: true, encoding: .utf8)
             Log.ui.info("Exported \(readings.count, privacy: .public) readings")
-            return "Saved \(readings.count) readings to \(url.lastPathComponent)."
+            return String(localized: "Saved \(readings.count) readings to \(url.lastPathComponent).")
         } catch {
             Log.ui.error("CSV export failed: \(error.localizedDescription, privacy: .public)")
-            return "Export failed: \(error.localizedDescription)"
+            return String(localized: "Export failed: \(error.localizedDescription)")
         }
     }
 }
