@@ -69,6 +69,15 @@ The tests use Swift Testing and a mocked `HTTPClient`; they never contact the re
 JWT decoding, deduplication, daily consumption, retry/backoff, CSV export, the API client (login,
 bridge discovery, re-login on 401 and on token expiry) and the polling window.
 
+## App icon
+
+The icon is drawn in code by `tools/make_icon.swift`. To change it, edit the script and regenerate
+the PNGs in the asset catalog:
+
+```bash
+swift tools/make_icon.swift ObiEnergyTracker/Assets.xcassets/AppIcon.appiconset
+```
+
 ## Project layout
 
 ```

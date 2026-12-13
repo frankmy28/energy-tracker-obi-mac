@@ -50,13 +50,14 @@ struct KeychainStore: SecretStore {
 
     func save(_ value: String, account: String) throws {
         let data = Data(value.utf8)
-        let update = [kSecValueData as String: data]
+        let label = "Energy Tracker for OBI password"
+        let update: [String: Any] = [kSecValueData as String: data, kSecAttrLabel as String: label]
         var status = SecItemUpdate(baseQuery(account: account) as CFDictionary, update as CFDictionary)
         if status == errSecItemNotFound {
             var add = baseQuery(account: account)
             add[kSecValueData as String] = data
             add[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlock
-            add[kSecAttrLabel as String] = "OBI Energy Tracker password"
+            add[kSecAttrLabel as String] = label
             status = SecItemAdd(add as CFDictionary, nil)
         }
         guard status == errSecSuccess else { throw KeychainError.unexpectedStatus(status) }

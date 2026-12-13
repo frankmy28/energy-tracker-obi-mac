@@ -11,7 +11,7 @@ struct ObiEnergyTrackerApp: App {
     }
 
     var body: some Scene {
-        Window("OBI Energy Tracker", id: "dashboard") {
+        Window("Energy Tracker for OBI", id: "dashboard") {
             DashboardView()
                 .environment(model)
         }
@@ -51,7 +51,7 @@ struct MenuBarContent: View {
         Button("Refresh Now") { model.refreshNow() }
         SettingsLink { Text("Settings…") }
         Divider()
-        Button("Quit OBI Energy Tracker") { NSApp.terminate(nil) }
+        Button("Quit Energy Tracker for OBI") { NSApp.terminate(nil) }
             .keyboardShortcut("q")
     }
 

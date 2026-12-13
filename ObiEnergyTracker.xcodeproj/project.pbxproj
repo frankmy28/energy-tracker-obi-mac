@@ -20,6 +20,7 @@
 		67B86E54E4E460AD3B39DCC8 /* DeduplicationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0E0CB9DD7CBB57BD940FBE /* DeduplicationTests.swift */; };
 		718A11168213F2C0AA85E7D3 /* Log.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9DCE37AC2D8608CED1DBBB4 /* Log.swift */; };
 		7A464E352055DC336A5FED1F /* HTTPClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BBA33520B21883FBE2DFF59 /* HTTPClient.swift */; };
+		7AC2141A6673066DA7B2B360 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B5AA931778CEBDD99FFECEAF /* Assets.xcassets */; };
 		7C6893565DE081FD52C43633 /* DashboardViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43F74727E2EB6F48928B1951 /* DashboardViewModel.swift */; };
 		807DD419267B3C785C12A33C /* DailyConsumptionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C488C07315EC56FF886C479 /* DailyConsumptionTests.swift */; };
 		81E80A54199E9A3CCDC4B1FC /* BackoffTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5296C3EAABC2DC9E60D462FB /* BackoffTests.swift */; };
@@ -80,6 +81,7 @@
 		98DD4A8C861B1428341DDCE9 /* HistoryImporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryImporter.swift; sourceTree = "<group>"; };
 		A91A2BD5528264DCB171AC11 /* DailyConsumption.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyConsumption.swift; sourceTree = "<group>"; };
 		AB0E0CB9DD7CBB57BD940FBE /* DeduplicationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeduplicationTests.swift; sourceTree = "<group>"; };
+		B5AA931778CEBDD99FFECEAF /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		B9F8C2CF9E7E7E205E07E073 /* ObiModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ObiModels.swift; sourceTree = "<group>"; };
 		BE8C6844AA2CB98CFD61CC30 /* ReadingStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadingStore.swift; sourceTree = "<group>"; };
 		CBC1DC11955FDE290BE9095C /* ReadingSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadingSnapshot.swift; sourceTree = "<group>"; };
@@ -111,6 +113,7 @@
 		13C30B07F8FCD446BFCA8EFB /* ObiEnergyTracker */ = {
 			isa = PBXGroup;
 			children = (
+				B5AA931778CEBDD99FFECEAF /* Assets.xcassets */,
 				48E97571E1C0E8AD020AD09B /* ObiEnergyTracker.entitlements */,
 				627BA11F437EE3300D4839BE /* App */,
 				7FD1FFD47B325845362DFAB3 /* Domain */,
@@ -222,6 +225,7 @@
 			buildConfigurationList = 3BBC05BE8741DFD2840C6870 /* Build configuration list for PBXNativeTarget "ObiEnergyTracker" */;
 			buildPhases = (
 				07EC3E8F6EF2168559CDD638 /* Sources */,
+				F1B7F58CD4CA1BFB41A735F0 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -288,6 +292,17 @@
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		F1B7F58CD4CA1BFB41A735F0 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7AC2141A6673066DA7B2B360 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		07EC3E8F6EF2168559CDD638 /* Sources */ = {
@@ -415,7 +430,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "OBI Energy Tracker";
+				INFOPLIST_KEY_CFBundleDisplayName = "Energy Tracker for OBI";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -423,7 +438,8 @@
 				);
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = local.personal.ObiEnergyTracker;
-				PRODUCT_NAME = ObiEnergyTracker;
+				PRODUCT_MODULE_NAME = ObiEnergyTracker;
+				PRODUCT_NAME = "Energy Tracker for OBI";
 				SDKROOT = macosx;
 			};
 			name = Release;
@@ -443,7 +459,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = local.personal.ObiEnergyTrackerTests;
 				SDKROOT = macosx;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ObiEnergyTracker.app/Contents/MacOS/ObiEnergyTracker";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Energy Tracker for OBI.app/Contents/MacOS/Energy Tracker for OBI";
 			};
 			name = Release;
 		};
@@ -458,7 +474,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "OBI Energy Tracker";
+				INFOPLIST_KEY_CFBundleDisplayName = "Energy Tracker for OBI";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -466,7 +482,8 @@
 				);
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = local.personal.ObiEnergyTracker;
-				PRODUCT_NAME = ObiEnergyTracker;
+				PRODUCT_MODULE_NAME = ObiEnergyTracker;
+				PRODUCT_NAME = "Energy Tracker for OBI";
 				SDKROOT = macosx;
 			};
 			name = Debug;
@@ -486,7 +503,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = local.personal.ObiEnergyTrackerTests;
 				SDKROOT = macosx;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ObiEnergyTracker.app/Contents/MacOS/ObiEnergyTracker";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Energy Tracker for OBI.app/Contents/MacOS/Energy Tracker for OBI";
 			};
 			name = Debug;
 		};

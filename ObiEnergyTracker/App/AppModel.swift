@@ -141,7 +141,7 @@ final class AppModel {
     }
 
     var menuBarTitle: String {
-        guard let kwh = latestReading?.meterReadingKwh else { return "OBI" }
+        guard let kwh = latestReading?.meterReadingKwh else { return "–" }
         return Formatters.kwh(kwh)
     }
 
