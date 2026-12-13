@@ -1,0 +1,89 @@
+# OBI Energy Tracker for macOS
+
+A personal, non-commercial macOS app (SwiftUI, macOS 14+) that polls meter readings from the
+OBI Energy Tracker cloud (heyOBI backend), stores them locally with SwiftData, and shows them in a
+dashboard and in the menu bar.
+
+> ⚠️ **Unofficial API.** OBI does not document or support this API. The endpoints were reverse
+> engineered by the community (see `docs/api-notes.md`) and may change or stop working at any time.
+> In particular, the reference integration has moved to OAuth2; the email/password login this app
+> uses could be switched off by OBI without notice. Use at your own risk, for personal use only.
+
+## Features
+
+- **Settings** (⌘,): email, password, country (default `DE`), poll interval (default 300 s, min 60 s).
+  The password is stored only in the macOS Keychain. **Test connection** saves, logs in and reads
+  your bridge/sensor.
+- **Polling** every interval with exponential backoff on network errors. The first run backfills
+  30 days; later runs fetch only the gap since the newest stored reading. Readings are deduplicated
+  by device and timestamp.
+- **Dashboard**: status card (latest reading, feed-in, online state, battery, signal, time since
+  last record), Swift Charts line chart with 24h / 7d / 30d / All, daily consumption list
+  (last − first reading per local day), and **Export CSV**.
+- **Menu bar**: latest meter reading, online status, Open Dashboard, Refresh Now, Settings, Quit.
+
+Battery, online state and signal are only reported by the API for "now", so they are stored on the
+newest reading of each poll; backfilled readings leave them empty.
+
+## Open the project
+
+```bash
+open ObiEnergyTracker.xcodeproj
+```
+
+The project is generated from `project.yml` with [XcodeGen](https://github.com/yonaskolb/XcodeGen)
+(a build-time tool only; the app uses Apple frameworks exclusively). After changing `project.yml`
+or adding files, regenerate it:
+
+```bash
+xcodegen generate
+```
+
+Signing is set to "Sign to Run Locally". To avoid repeated Keychain prompts after rebuilds, pick
+your own team under *Signing & Capabilities*.
+
+## First run
+
+1. Select the **ObiEnergyTracker** scheme and **My Mac**, then press **⌘R**.
+2. Open **Settings** (⌘, or from the menu bar bolt icon).
+3. Enter your heyOBI email and password, keep country `DE` unless your account is elsewhere.
+4. Click **Test connection**. On success polling starts immediately.
+
+Data lives in the app's sandbox container
+(`~/Library/Containers/local.personal.ObiEnergyTracker/Data/Library/Application Support/`).
+Logs are in Console.app under subsystem `local.personal.ObiEnergyTracker`; passwords and tokens are
+never logged.
+
+## Run the tests
+
+In Xcode press **⌘U**, or from the terminal:
+
+```bash
+xcodebuild -project ObiEnergyTracker.xcodeproj -scheme ObiEnergyTracker -destination 'platform=macOS,arch=arm64' test
+```
+
+The tests use Swift Testing and a mocked `HTTPClient`; they never contact the real API. They cover
+JWT decoding, deduplication, daily consumption, retry/backoff, CSV export, the API client (login,
+bridge discovery, re-login on 401 and on token expiry) and the polling window.
+
+## Project layout
+
+```
+ObiEnergyTracker/
+  App/          App entry, AppModel (wiring + UI state), logging
+  Networking/   HTTPClient protocol, endpoints, AuthService, ObiAPIClient, JSON parsing, JWT
+  Services/     PollingService, backoff/retry, Keychain, settings
+  Persistence/  SwiftData Reading model and store
+  Domain/       Snapshots + dedup, daily consumption, CSV export
+  ViewModels/   Dashboard and settings logic
+  Views/        SwiftUI views, NSSavePanel export
+ObiEnergyTrackerTests/
+docs/api-notes.md   API findings
+```
+
+## License and credits
+
+API knowledge comes from
+[mla157/hacs-obienergytracker-integration](https://github.com/mla157/hacs-obienergytracker-integration)
+(MIT). Its code is not included; the needed calls were re-implemented in Swift. Keep this project
+personal and non-commercial.

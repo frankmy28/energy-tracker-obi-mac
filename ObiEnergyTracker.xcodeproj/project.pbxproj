@@ -1,0 +1,581 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		01629734583F11A33C73389A /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0D83C54B8EB610276AD90AE /* AppModel.swift */; };
+		094CF49253555138ACA50733 /* Backoff.swift in Sources */ = {isa = PBXBuildFile; fileRef = 310BBFD6F1CC716639363FA3 /* Backoff.swift */; };
+		13F3D641E2A29449EE06B48D /* PollingServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AC82C312940D48C0A245C45 /* PollingServiceTests.swift */; };
+		22DAAA4C643BA4164B9ABA92 /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A0556E47FE5C52DCE5C2DB0 /* KeychainStore.swift */; };
+		2941B4B7B7679709CDD1CE31 /* SettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45BBC8C7EEE3358B2AA7CAFC /* SettingsStore.swift */; };
+		45EE68D67876DC13D968BF96 /* ReadingSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBC1DC11955FDE290BE9095C /* ReadingSnapshot.swift */; };
+		58D3EC31443306D0DC391CD7 /* ObiModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9F8C2CF9E7E7E205E07E073 /* ObiModels.swift */; };
+		5C83E9B04C8CAF9FF57FBF40 /* APIClientTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6929A565B54FB926072F1D83 /* APIClientTests.swift */; };
+		634DE15B9D443F9D275EDFC4 /* ReadingStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE8C6844AA2CB98CFD61CC30 /* ReadingStore.swift */; };
+		6683AD3BB2E035D71C92CA12 /* ObiEndpoints.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50E45B8BDB169FC554DB71ED /* ObiEndpoints.swift */; };
+		67B86E54E4E460AD3B39DCC8 /* DeduplicationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0E0CB9DD7CBB57BD940FBE /* DeduplicationTests.swift */; };
+		718A11168213F2C0AA85E7D3 /* Log.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9DCE37AC2D8608CED1DBBB4 /* Log.swift */; };
+		7A464E352055DC336A5FED1F /* HTTPClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BBA33520B21883FBE2DFF59 /* HTTPClient.swift */; };
+		7C6893565DE081FD52C43633 /* DashboardViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43F74727E2EB6F48928B1951 /* DashboardViewModel.swift */; };
+		807DD419267B3C785C12A33C /* DailyConsumptionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C488C07315EC56FF886C479 /* DailyConsumptionTests.swift */; };
+		81E80A54199E9A3CCDC4B1FC /* BackoffTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5296C3EAABC2DC9E60D462FB /* BackoffTests.swift */; };
+		96A18AF76A78B688940CA331 /* CSVExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BA387763839DDC3E55BA2FC /* CSVExporter.swift */; };
+		A2E6C605BCF7A39D0594F729 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87F588D371D9AF06C74A94E9 /* SettingsView.swift */; };
+		C939D5DB18D6015CCB66B66D /* ObiEnergyTrackerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FF3F1722C9CB120BB4CF924 /* ObiEnergyTrackerApp.swift */; };
+		CF019ECA17E96C2C1E8AE84C /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11F02C53C2F966BF545249FB /* DashboardView.swift */; };
+		D83A722A51F843C16B70A0FC /* JWTTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 377DEB9FF3A53DCECD7FC59F /* JWTTests.swift */; };
+		DA03138BD023B03311387672 /* TestSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AAF89F2FBC9B968EB434D7E /* TestSupport.swift */; };
+		DF3B77798A1288FCA845C5F6 /* CSVExporterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC7ED287F21B900F70313D3F /* CSVExporterTests.swift */; };
+		E85CED985C0D1A8BF9AD9D79 /* AuthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEFBE07874D53A7E0A7F7DD5 /* AuthService.swift */; };
+		EA10463964EDF2E5109A1799 /* JWT.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58611A42B790530E596C298F /* JWT.swift */; };
+		ED4CA77E4EBBF5E1318A5650 /* CSVExportController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7D4EE6E8CB03B429C91F5A5 /* CSVExportController.swift */; };
+		F0A1D10ABD15A73DCDC3FF6A /* Reading.swift in Sources */ = {isa = PBXBuildFile; fileRef = 861EB4FD67EF4E25D2BEFE18 /* Reading.swift */; };
+		F450080CF977E4E9A3BABA09 /* PollingService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40196485986E2404D11F26C7 /* PollingService.swift */; };
+		F621FCE407E8E76E0177C6DA /* ObiAPIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CFC0336B6C4656FF0F150E3 /* ObiAPIClient.swift */; };
+		F7BFD3814BD35276E8FF8436 /* SettingsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F827617433899097F0EF4911 /* SettingsViewModel.swift */; };
+		F89EF9FE57E93FC667F9D2C3 /* DailyConsumption.swift in Sources */ = {isa = PBXBuildFile; fileRef = A91A2BD5528264DCB171AC11 /* DailyConsumption.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		81C1D090B37B2759CCB9DBCC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 8F0F68C4F8614BDC5AAD3F5E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 00F6EAF2D9641B6843080786;
+			remoteInfo = ObiEnergyTracker;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		11F02C53C2F966BF545249FB /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
+		1394E764158C62975D6CA4AF /* ObiEnergyTrackerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ObiEnergyTrackerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		1AC82C312940D48C0A245C45 /* PollingServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PollingServiceTests.swift; sourceTree = "<group>"; };
+		1FF3F1722C9CB120BB4CF924 /* ObiEnergyTrackerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ObiEnergyTrackerApp.swift; sourceTree = "<group>"; };
+		310BBFD6F1CC716639363FA3 /* Backoff.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Backoff.swift; sourceTree = "<group>"; };
+		377DEB9FF3A53DCECD7FC59F /* JWTTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JWTTests.swift; sourceTree = "<group>"; };
+		40196485986E2404D11F26C7 /* PollingService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PollingService.swift; sourceTree = "<group>"; };
+		43F74727E2EB6F48928B1951 /* DashboardViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardViewModel.swift; sourceTree = "<group>"; };
+		45BBC8C7EEE3358B2AA7CAFC /* SettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsStore.swift; sourceTree = "<group>"; };
+		48E97571E1C0E8AD020AD09B /* ObiEnergyTracker.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ObiEnergyTracker.entitlements; sourceTree = "<group>"; };
+		4BBA33520B21883FBE2DFF59 /* HTTPClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HTTPClient.swift; sourceTree = "<group>"; };
+		4CFC0336B6C4656FF0F150E3 /* ObiAPIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ObiAPIClient.swift; sourceTree = "<group>"; };
+		50E45B8BDB169FC554DB71ED /* ObiEndpoints.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ObiEndpoints.swift; sourceTree = "<group>"; };
+		5296C3EAABC2DC9E60D462FB /* BackoffTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackoffTests.swift; sourceTree = "<group>"; };
+		58611A42B790530E596C298F /* JWT.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JWT.swift; sourceTree = "<group>"; };
+		5A0556E47FE5C52DCE5C2DB0 /* KeychainStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainStore.swift; sourceTree = "<group>"; };
+		5BA387763839DDC3E55BA2FC /* CSVExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CSVExporter.swift; sourceTree = "<group>"; };
+		6929A565B54FB926072F1D83 /* APIClientTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIClientTests.swift; sourceTree = "<group>"; };
+		6AA64DC60F758FE788F1D8C2 /* ObiEnergyTracker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ObiEnergyTracker.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		6AAF89F2FBC9B968EB434D7E /* TestSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestSupport.swift; sourceTree = "<group>"; };
+		861EB4FD67EF4E25D2BEFE18 /* Reading.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Reading.swift; sourceTree = "<group>"; };
+		87F588D371D9AF06C74A94E9 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		8C488C07315EC56FF886C479 /* DailyConsumptionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyConsumptionTests.swift; sourceTree = "<group>"; };
+		A91A2BD5528264DCB171AC11 /* DailyConsumption.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyConsumption.swift; sourceTree = "<group>"; };
+		AB0E0CB9DD7CBB57BD940FBE /* DeduplicationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeduplicationTests.swift; sourceTree = "<group>"; };
+		B9F8C2CF9E7E7E205E07E073 /* ObiModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ObiModels.swift; sourceTree = "<group>"; };
+		BE8C6844AA2CB98CFD61CC30 /* ReadingStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadingStore.swift; sourceTree = "<group>"; };
+		CBC1DC11955FDE290BE9095C /* ReadingSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadingSnapshot.swift; sourceTree = "<group>"; };
+		CEFBE07874D53A7E0A7F7DD5 /* AuthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthService.swift; sourceTree = "<group>"; };
+		D7D4EE6E8CB03B429C91F5A5 /* CSVExportController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CSVExportController.swift; sourceTree = "<group>"; };
+		DC7ED287F21B900F70313D3F /* CSVExporterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CSVExporterTests.swift; sourceTree = "<group>"; };
+		E9DCE37AC2D8608CED1DBBB4 /* Log.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Log.swift; sourceTree = "<group>"; };
+		F0D83C54B8EB610276AD90AE /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		F827617433899097F0EF4911 /* SettingsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViewModel.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		0FCBF7E716F370591BD5659C /* ObiEnergyTrackerTests */ = {
+			isa = PBXGroup;
+			children = (
+				6929A565B54FB926072F1D83 /* APIClientTests.swift */,
+				5296C3EAABC2DC9E60D462FB /* BackoffTests.swift */,
+				DC7ED287F21B900F70313D3F /* CSVExporterTests.swift */,
+				8C488C07315EC56FF886C479 /* DailyConsumptionTests.swift */,
+				AB0E0CB9DD7CBB57BD940FBE /* DeduplicationTests.swift */,
+				377DEB9FF3A53DCECD7FC59F /* JWTTests.swift */,
+				1AC82C312940D48C0A245C45 /* PollingServiceTests.swift */,
+				6AAF89F2FBC9B968EB434D7E /* TestSupport.swift */,
+			);
+			path = ObiEnergyTrackerTests;
+			sourceTree = "<group>";
+		};
+		13C30B07F8FCD446BFCA8EFB /* ObiEnergyTracker */ = {
+			isa = PBXGroup;
+			children = (
+				48E97571E1C0E8AD020AD09B /* ObiEnergyTracker.entitlements */,
+				627BA11F437EE3300D4839BE /* App */,
+				7FD1FFD47B325845362DFAB3 /* Domain */,
+				8B55C6C0FE228AA543A2D4AB /* Networking */,
+				621A24317C3564ADD88328D0 /* Persistence */,
+				9BECCE0B7BABAC9BF3CFA0EE /* Services */,
+				4640956F6BC95EFDD720A85C /* ViewModels */,
+				F576E9E4D2DCAB3EB342BA7B /* Views */,
+			);
+			path = ObiEnergyTracker;
+			sourceTree = "<group>";
+		};
+		4640956F6BC95EFDD720A85C /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				43F74727E2EB6F48928B1951 /* DashboardViewModel.swift */,
+				F827617433899097F0EF4911 /* SettingsViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		5438BAAC82093AEA8EC25B33 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				6AA64DC60F758FE788F1D8C2 /* ObiEnergyTracker.app */,
+				1394E764158C62975D6CA4AF /* ObiEnergyTrackerTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		621A24317C3564ADD88328D0 /* Persistence */ = {
+			isa = PBXGroup;
+			children = (
+				861EB4FD67EF4E25D2BEFE18 /* Reading.swift */,
+				BE8C6844AA2CB98CFD61CC30 /* ReadingStore.swift */,
+			);
+			path = Persistence;
+			sourceTree = "<group>";
+		};
+		627BA11F437EE3300D4839BE /* App */ = {
+			isa = PBXGroup;
+			children = (
+				F0D83C54B8EB610276AD90AE /* AppModel.swift */,
+				E9DCE37AC2D8608CED1DBBB4 /* Log.swift */,
+				1FF3F1722C9CB120BB4CF924 /* ObiEnergyTrackerApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		785A1BBE0EEB6580EE5731F9 = {
+			isa = PBXGroup;
+			children = (
+				13C30B07F8FCD446BFCA8EFB /* ObiEnergyTracker */,
+				0FCBF7E716F370591BD5659C /* ObiEnergyTrackerTests */,
+				5438BAAC82093AEA8EC25B33 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		7FD1FFD47B325845362DFAB3 /* Domain */ = {
+			isa = PBXGroup;
+			children = (
+				5BA387763839DDC3E55BA2FC /* CSVExporter.swift */,
+				A91A2BD5528264DCB171AC11 /* DailyConsumption.swift */,
+				CBC1DC11955FDE290BE9095C /* ReadingSnapshot.swift */,
+			);
+			path = Domain;
+			sourceTree = "<group>";
+		};
+		8B55C6C0FE228AA543A2D4AB /* Networking */ = {
+			isa = PBXGroup;
+			children = (
+				CEFBE07874D53A7E0A7F7DD5 /* AuthService.swift */,
+				4BBA33520B21883FBE2DFF59 /* HTTPClient.swift */,
+				58611A42B790530E596C298F /* JWT.swift */,
+				4CFC0336B6C4656FF0F150E3 /* ObiAPIClient.swift */,
+				50E45B8BDB169FC554DB71ED /* ObiEndpoints.swift */,
+				B9F8C2CF9E7E7E205E07E073 /* ObiModels.swift */,
+			);
+			path = Networking;
+			sourceTree = "<group>";
+		};
+		9BECCE0B7BABAC9BF3CFA0EE /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				310BBFD6F1CC716639363FA3 /* Backoff.swift */,
+				5A0556E47FE5C52DCE5C2DB0 /* KeychainStore.swift */,
+				40196485986E2404D11F26C7 /* PollingService.swift */,
+				45BBC8C7EEE3358B2AA7CAFC /* SettingsStore.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		F576E9E4D2DCAB3EB342BA7B /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				D7D4EE6E8CB03B429C91F5A5 /* CSVExportController.swift */,
+				11F02C53C2F966BF545249FB /* DashboardView.swift */,
+				87F588D371D9AF06C74A94E9 /* SettingsView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		00F6EAF2D9641B6843080786 /* ObiEnergyTracker */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3BBC05BE8741DFD2840C6870 /* Build configuration list for PBXNativeTarget "ObiEnergyTracker" */;
+			buildPhases = (
+				07EC3E8F6EF2168559CDD638 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ObiEnergyTracker;
+			packageProductDependencies = (
+			);
+			productName = ObiEnergyTracker;
+			productReference = 6AA64DC60F758FE788F1D8C2 /* ObiEnergyTracker.app */;
+			productType = "com.apple.product-type.application";
+		};
+		B99EA2CC9A11001856EBB9A0 /* ObiEnergyTrackerTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 869120C6E96E56B48044A943 /* Build configuration list for PBXNativeTarget "ObiEnergyTrackerTests" */;
+			buildPhases = (
+				CD61F496804C4746729A4552 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5AA7630EEEB7D253D75402CA /* PBXTargetDependency */,
+			);
+			name = ObiEnergyTrackerTests;
+			packageProductDependencies = (
+			);
+			productName = ObiEnergyTrackerTests;
+			productReference = 1394E764158C62975D6CA4AF /* ObiEnergyTrackerTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		8F0F68C4F8614BDC5AAD3F5E /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					00F6EAF2D9641B6843080786 = {
+						ProvisioningStyle = Automatic;
+					};
+					B99EA2CC9A11001856EBB9A0 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 955CA18B555F0C70BECD63A7 /* Build configuration list for PBXProject "ObiEnergyTracker" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 785A1BBE0EEB6580EE5731F9;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 5438BAAC82093AEA8EC25B33 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				00F6EAF2D9641B6843080786 /* ObiEnergyTracker */,
+				B99EA2CC9A11001856EBB9A0 /* ObiEnergyTrackerTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		07EC3E8F6EF2168559CDD638 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				01629734583F11A33C73389A /* AppModel.swift in Sources */,
+				E85CED985C0D1A8BF9AD9D79 /* AuthService.swift in Sources */,
+				094CF49253555138ACA50733 /* Backoff.swift in Sources */,
+				ED4CA77E4EBBF5E1318A5650 /* CSVExportController.swift in Sources */,
+				96A18AF76A78B688940CA331 /* CSVExporter.swift in Sources */,
+				F89EF9FE57E93FC667F9D2C3 /* DailyConsumption.swift in Sources */,
+				CF019ECA17E96C2C1E8AE84C /* DashboardView.swift in Sources */,
+				7C6893565DE081FD52C43633 /* DashboardViewModel.swift in Sources */,
+				7A464E352055DC336A5FED1F /* HTTPClient.swift in Sources */,
+				EA10463964EDF2E5109A1799 /* JWT.swift in Sources */,
+				22DAAA4C643BA4164B9ABA92 /* KeychainStore.swift in Sources */,
+				718A11168213F2C0AA85E7D3 /* Log.swift in Sources */,
+				F621FCE407E8E76E0177C6DA /* ObiAPIClient.swift in Sources */,
+				6683AD3BB2E035D71C92CA12 /* ObiEndpoints.swift in Sources */,
+				C939D5DB18D6015CCB66B66D /* ObiEnergyTrackerApp.swift in Sources */,
+				58D3EC31443306D0DC391CD7 /* ObiModels.swift in Sources */,
+				F450080CF977E4E9A3BABA09 /* PollingService.swift in Sources */,
+				F0A1D10ABD15A73DCDC3FF6A /* Reading.swift in Sources */,
+				45EE68D67876DC13D968BF96 /* ReadingSnapshot.swift in Sources */,
+				634DE15B9D443F9D275EDFC4 /* ReadingStore.swift in Sources */,
+				2941B4B7B7679709CDD1CE31 /* SettingsStore.swift in Sources */,
+				A2E6C605BCF7A39D0594F729 /* SettingsView.swift in Sources */,
+				F7BFD3814BD35276E8FF8436 /* SettingsViewModel.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CD61F496804C4746729A4552 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5C83E9B04C8CAF9FF57FBF40 /* APIClientTests.swift in Sources */,
+				81E80A54199E9A3CCDC4B1FC /* BackoffTests.swift in Sources */,
+				DF3B77798A1288FCA845C5F6 /* CSVExporterTests.swift in Sources */,
+				807DD419267B3C785C12A33C /* DailyConsumptionTests.swift in Sources */,
+				67B86E54E4E460AD3B39DCC8 /* DeduplicationTests.swift in Sources */,
+				D83A722A51F843C16B70A0FC /* JWTTests.swift in Sources */,
+				13F3D641E2A29449EE06B48D /* PollingServiceTests.swift in Sources */,
+				DA03138BD023B03311387672 /* TestSupport.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		5AA7630EEEB7D253D75402CA /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 00F6EAF2D9641B6843080786 /* ObiEnergyTracker */;
+			targetProxy = 81C1D090B37B2759CCB9DBCC /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		38560C949359A0C920C89EA2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		483A2C539314E80B7FA0593D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = ObiEnergyTracker/ObiEnergyTracker.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "OBI Energy Tracker";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = local.personal.ObiEnergyTracker;
+				PRODUCT_NAME = ObiEnergyTracker;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		572B53957DBA3C1674060D1D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = local.personal.ObiEnergyTrackerTests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ObiEnergyTracker.app/Contents/MacOS/ObiEnergyTracker";
+			};
+			name = Release;
+		};
+		9443D5AAB54CA7607B63FB4F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = ObiEnergyTracker/ObiEnergyTracker.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "OBI Energy Tracker";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = local.personal.ObiEnergyTracker;
+				PRODUCT_NAME = ObiEnergyTracker;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		C15DCA7FDC891C63EA41E839 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = local.personal.ObiEnergyTrackerTests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ObiEnergyTracker.app/Contents/MacOS/ObiEnergyTracker";
+			};
+			name = Debug;
+		};
+		D13F5F6245D67855137BEC79 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		3BBC05BE8741DFD2840C6870 /* Build configuration list for PBXNativeTarget "ObiEnergyTracker" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9443D5AAB54CA7607B63FB4F /* Debug */,
+				483A2C539314E80B7FA0593D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		869120C6E96E56B48044A943 /* Build configuration list for PBXNativeTarget "ObiEnergyTrackerTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C15DCA7FDC891C63EA41E839 /* Debug */,
+				572B53957DBA3C1674060D1D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		955CA18B555F0C70BECD63A7 /* Build configuration list for PBXProject "ObiEnergyTracker" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D13F5F6245D67855137BEC79 /* Debug */,
+				38560C949359A0C920C89EA2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 8F0F68C4F8614BDC5AAD3F5E /* Project object */;
+}
