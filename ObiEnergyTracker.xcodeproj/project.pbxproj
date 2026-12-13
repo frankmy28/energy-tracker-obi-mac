@@ -14,10 +14,12 @@
 		2941B4B7B7679709CDD1CE31 /* SettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45BBC8C7EEE3358B2AA7CAFC /* SettingsStore.swift */; };
 		45EE68D67876DC13D968BF96 /* ReadingSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBC1DC11955FDE290BE9095C /* ReadingSnapshot.swift */; };
 		58D3EC31443306D0DC391CD7 /* ObiModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9F8C2CF9E7E7E205E07E073 /* ObiModels.swift */; };
+		5A69608968F377E288941973 /* OAuthTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11202CE4CF95F506D2432D14 /* OAuthTests.swift */; };
 		5C83E9B04C8CAF9FF57FBF40 /* APIClientTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6929A565B54FB926072F1D83 /* APIClientTests.swift */; };
 		634DE15B9D443F9D275EDFC4 /* ReadingStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE8C6844AA2CB98CFD61CC30 /* ReadingStore.swift */; };
 		6683AD3BB2E035D71C92CA12 /* ObiEndpoints.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50E45B8BDB169FC554DB71ED /* ObiEndpoints.swift */; };
 		67B86E54E4E460AD3B39DCC8 /* DeduplicationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0E0CB9DD7CBB57BD940FBE /* DeduplicationTests.swift */; };
+		6DC3A1017F6357D6C78AA59F /* OAuth.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C45F25679D473333E6251C6 /* OAuth.swift */; };
 		6F87EDC4A8A8664FFE2F7B93 /* LanguageSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F9775A4569B41F4E05C0EF9 /* LanguageSettings.swift */; };
 		718A11168213F2C0AA85E7D3 /* Log.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9DCE37AC2D8608CED1DBBB4 /* Log.swift */; };
 		7A464E352055DC336A5FED1F /* HTTPClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BBA33520B21883FBE2DFF59 /* HTTPClient.swift */; };
@@ -26,6 +28,7 @@
 		807DD419267B3C785C12A33C /* DailyConsumptionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C488C07315EC56FF886C479 /* DailyConsumptionTests.swift */; };
 		813ED834F51C79D7FE0DA048 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 93A3BDA7FB3FFD4160EE8EF7 /* InfoPlist.xcstrings */; };
 		81E80A54199E9A3CCDC4B1FC /* BackoffTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5296C3EAABC2DC9E60D462FB /* BackoffTests.swift */; };
+		88BF7EAC740B6D8FE7B5454D /* OAuthLoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55220D9688E0D8587CE01ECC /* OAuthLoginView.swift */; };
 		96A18AF76A78B688940CA331 /* CSVExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BA387763839DDC3E55BA2FC /* CSVExporter.swift */; };
 		A2E6C605BCF7A39D0594F729 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87F588D371D9AF06C74A94E9 /* SettingsView.swift */; };
 		C5A07022E2A65BC17219BEE5 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 5BD26D1803A8AA21A1A71897 /* Localizable.xcstrings */; };
@@ -40,6 +43,7 @@
 		E85CED985C0D1A8BF9AD9D79 /* AuthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEFBE07874D53A7E0A7F7DD5 /* AuthService.swift */; };
 		EA10463964EDF2E5109A1799 /* JWT.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58611A42B790530E596C298F /* JWT.swift */; };
 		ED4CA77E4EBBF5E1318A5650 /* CSVExportController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7D4EE6E8CB03B429C91F5A5 /* CSVExportController.swift */; };
+		EF9322BBCA67E6FA2CF5BE33 /* OAuthLoginViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3B13D3057905ABBC4C988A /* OAuthLoginViewModel.swift */; };
 		F0A1D10ABD15A73DCDC3FF6A /* Reading.swift in Sources */ = {isa = PBXBuildFile; fileRef = 861EB4FD67EF4E25D2BEFE18 /* Reading.swift */; };
 		F450080CF977E4E9A3BABA09 /* PollingService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40196485986E2404D11F26C7 /* PollingService.swift */; };
 		F621FCE407E8E76E0177C6DA /* ObiAPIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CFC0336B6C4656FF0F150E3 /* ObiAPIClient.swift */; };
@@ -58,9 +62,11 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		11202CE4CF95F506D2432D14 /* OAuthTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OAuthTests.swift; sourceTree = "<group>"; };
 		11F02C53C2F966BF545249FB /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
 		1394E764158C62975D6CA4AF /* ObiEnergyTrackerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ObiEnergyTrackerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		1AC82C312940D48C0A245C45 /* PollingServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PollingServiceTests.swift; sourceTree = "<group>"; };
+		1C45F25679D473333E6251C6 /* OAuth.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OAuth.swift; sourceTree = "<group>"; };
 		1FF3F1722C9CB120BB4CF924 /* ObiEnergyTrackerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ObiEnergyTrackerApp.swift; sourceTree = "<group>"; };
 		310BBFD6F1CC716639363FA3 /* Backoff.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Backoff.swift; sourceTree = "<group>"; };
 		377DEB9FF3A53DCECD7FC59F /* JWTTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JWTTests.swift; sourceTree = "<group>"; };
@@ -74,6 +80,7 @@
 		4D9CF577B15FFF25E485233C /* HistoryImporterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryImporterTests.swift; sourceTree = "<group>"; };
 		50E45B8BDB169FC554DB71ED /* ObiEndpoints.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ObiEndpoints.swift; sourceTree = "<group>"; };
 		5296C3EAABC2DC9E60D462FB /* BackoffTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackoffTests.swift; sourceTree = "<group>"; };
+		55220D9688E0D8587CE01ECC /* OAuthLoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OAuthLoginView.swift; sourceTree = "<group>"; };
 		58611A42B790530E596C298F /* JWT.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JWT.swift; sourceTree = "<group>"; };
 		5A0556E47FE5C52DCE5C2DB0 /* KeychainStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainStore.swift; sourceTree = "<group>"; };
 		5BA387763839DDC3E55BA2FC /* CSVExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CSVExporter.swift; sourceTree = "<group>"; };
@@ -90,6 +97,7 @@
 		AB0E0CB9DD7CBB57BD940FBE /* DeduplicationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeduplicationTests.swift; sourceTree = "<group>"; };
 		B5AA931778CEBDD99FFECEAF /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		B9F8C2CF9E7E7E205E07E073 /* ObiModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ObiModels.swift; sourceTree = "<group>"; };
+		BB3B13D3057905ABBC4C988A /* OAuthLoginViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OAuthLoginViewModel.swift; sourceTree = "<group>"; };
 		BE8C6844AA2CB98CFD61CC30 /* ReadingStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadingStore.swift; sourceTree = "<group>"; };
 		CBC1DC11955FDE290BE9095C /* ReadingSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadingSnapshot.swift; sourceTree = "<group>"; };
 		CE784FF29B8AB69E474E3696 /* LocalizationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalizationTests.swift; sourceTree = "<group>"; };
@@ -113,6 +121,7 @@
 				4D9CF577B15FFF25E485233C /* HistoryImporterTests.swift */,
 				377DEB9FF3A53DCECD7FC59F /* JWTTests.swift */,
 				CE784FF29B8AB69E474E3696 /* LocalizationTests.swift */,
+				11202CE4CF95F506D2432D14 /* OAuthTests.swift */,
 				1AC82C312940D48C0A245C45 /* PollingServiceTests.swift */,
 				6AAF89F2FBC9B968EB434D7E /* TestSupport.swift */,
 			);
@@ -141,6 +150,7 @@
 			isa = PBXGroup;
 			children = (
 				43F74727E2EB6F48928B1951 /* DashboardViewModel.swift */,
+				BB3B13D3057905ABBC4C988A /* OAuthLoginViewModel.swift */,
 				F827617433899097F0EF4911 /* SettingsViewModel.swift */,
 			);
 			path = ViewModels;
@@ -199,6 +209,7 @@
 				CEFBE07874D53A7E0A7F7DD5 /* AuthService.swift */,
 				4BBA33520B21883FBE2DFF59 /* HTTPClient.swift */,
 				58611A42B790530E596C298F /* JWT.swift */,
+				1C45F25679D473333E6251C6 /* OAuth.swift */,
 				4CFC0336B6C4656FF0F150E3 /* ObiAPIClient.swift */,
 				50E45B8BDB169FC554DB71ED /* ObiEndpoints.swift */,
 				B9F8C2CF9E7E7E205E07E073 /* ObiModels.swift */,
@@ -224,6 +235,7 @@
 			children = (
 				D7D4EE6E8CB03B429C91F5A5 /* CSVExportController.swift */,
 				11F02C53C2F966BF545249FB /* DashboardView.swift */,
+				55220D9688E0D8587CE01ECC /* OAuthLoginView.swift */,
 				87F588D371D9AF06C74A94E9 /* SettingsView.swift */,
 			);
 			path = Views;
@@ -338,6 +350,9 @@
 				22DAAA4C643BA4164B9ABA92 /* KeychainStore.swift in Sources */,
 				6F87EDC4A8A8664FFE2F7B93 /* LanguageSettings.swift in Sources */,
 				718A11168213F2C0AA85E7D3 /* Log.swift in Sources */,
+				6DC3A1017F6357D6C78AA59F /* OAuth.swift in Sources */,
+				88BF7EAC740B6D8FE7B5454D /* OAuthLoginView.swift in Sources */,
+				EF9322BBCA67E6FA2CF5BE33 /* OAuthLoginViewModel.swift in Sources */,
 				F621FCE407E8E76E0177C6DA /* ObiAPIClient.swift in Sources */,
 				6683AD3BB2E035D71C92CA12 /* ObiEndpoints.swift in Sources */,
 				C939D5DB18D6015CCB66B66D /* ObiEnergyTrackerApp.swift in Sources */,
@@ -364,6 +379,7 @@
 				CAC204496EE28735E7ADCBA9 /* HistoryImporterTests.swift in Sources */,
 				D83A722A51F843C16B70A0FC /* JWTTests.swift in Sources */,
 				E44CBC032E1F12ECAEEF4E5D /* LocalizationTests.swift in Sources */,
+				5A69608968F377E288941973 /* OAuthTests.swift in Sources */,
 				13F3D641E2A29449EE06B48D /* PollingServiceTests.swift in Sources */,
 				DA03138BD023B03311387672 /* TestSupport.swift in Sources */,
 			);

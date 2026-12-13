@@ -58,9 +58,28 @@ Note from `session.py`: the `www.obi.de` CDN returned **404** to TLS handshakes 
 `http/1.1` only; with no ALPN it reached the login handler (401 on bad creds). URLSession offers
 `h2` + `http/1.1`, which the comment says the server accepts (it selects h2).
 
-### OAuth2 alternative (current integration)
-Authorization Code + PKCE, `client_id=home-assistant-user`, scopes `openid email profile offline_access`.
-That client id is registered for Home Assistant's redirect URIs, so a Mac app cannot reuse it as-is.
+### OAuth2 (current integration; this app's default)
+Keycloak, base `https://auth.obi.com/auth/realms/energy-tracker-clients/protocol/openid-connect`.
+Authorization Code + PKCE (S256), public client (no secret).
+
+- `client_id=home-assistant-user`, scopes `openid email profile offline_access`.
+- **Redirect URI:** probed 2026-12-13 (no credentials), Keycloak accepts **only**
+  `https://my.home-assistant.io/redirect/oauth` (`GET /auth` → 200 login form). Loopback
+  (`http://127.0.0.1:<port>/…`, `http://localhost:<port>/…`), custom schemes and other hosts → **400**.
+  So `ASWebAuthenticationSession` with an app scheme or a loopback server cannot work. This app loads
+  `/auth` in a `WKWebView` and cancels the navigation to the redirect URI, reading `code` and `state`
+  from it.
+- `GET /auth?response_type=code&client_id&redirect_uri&scope&state&code_challenge&code_challenge_method=S256`
+- `POST /token` (form-encoded):
+  - code: `grant_type=authorization_code&client_id&code&redirect_uri&code_verifier`
+  - refresh: `grant_type=refresh_token&client_id&refresh_token`
+  - Response: `access_token` (JWT), `refresh_token`, `expires_in` (seconds), `refresh_expires_in`,
+    `token_type`. Store the **new** `refresh_token` after every refresh (Keycloak can rotate it).
+  - Expired or revoked refresh token → `400 {"error":"invalid_grant"}`: sign in again.
+- `POST /logout` (form-encoded `client_id&refresh_token`) ends the session (integration:
+  `async_revoke_session`).
+- The access token is used exactly like the password login's token: `Authorization: Bearer <access_token>`
+  on the energy backend; user id = claim `accountId`, else `sub` (`api.py: extract_account_id`).
 
 ## 2. Get bridge info → `bridgeId`, `deviceId`, device status
 

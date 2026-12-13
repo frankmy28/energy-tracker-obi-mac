@@ -42,6 +42,14 @@ struct JWTPayload: Equatable, Sendable {
         return Data(base64Encoded: base64)
     }
 
+    /// Data → Base64URL without padding.
+    static func base64URLEncode(_ data: Data) -> String {
+        data.base64EncodedString()
+            .replacingOccurrences(of: "+", with: "-")
+            .replacingOccurrences(of: "/", with: "_")
+            .replacingOccurrences(of: "=", with: "")
+    }
+
     private static func stringClaim(_ value: Any?) -> String? {
         switch value {
         case let string as String where !string.isEmpty: return string

@@ -11,6 +11,7 @@ final class AppModel {
     @ObservationIgnored let store: SwiftDataReadingStore
     @ObservationIgnored private let auth: AuthService
     @ObservationIgnored private let api: ObiAPIClient
+    @ObservationIgnored let oauth: OAuthClient
     @ObservationIgnored private var poller: PollingService?
 
     private(set) var device: DeviceStatus?
@@ -34,9 +35,22 @@ final class AppModel {
         self.settings = settings
         self.container = container
         self.store = SwiftDataReadingStore(container: container)
-        self.auth = AuthService(http: http, credentials: { [settings] in
-            try await MainActor.run { try settings.credentials() }
-        })
+        self.oauth = OAuthClient(http: http)
+        self.auth = AuthService(
+            http: http,
+            configuration: { [settings] in
+                try await MainActor.run { try settings.authConfiguration() }
+            },
+            onRefreshTokenRotated: { [settings] token in
+                await MainActor.run {
+                    // Ignore a late rotation after the user signed out or switched method.
+                    guard settings.signInMethod == .oauth, settings.hasRefreshToken else { return }
+                    do { try settings.setRefreshToken(token) } catch {
+                        Log.auth.error("Could not store the new refresh token: \(error.localizedDescription, privacy: .public)")
+                    }
+                }
+            }
+        )
         self.api = ObiAPIClient(http: http, auth: auth)
         self.poller = PollingService(
             source: api,
@@ -76,13 +90,36 @@ final class AppModel {
 
     func refreshNow() {
         guard settings.isConfigured else {
-            lastError = APIError.missingCredentials.localizedDescription
+            lastError = notConfiguredError.localizedDescription
             return
         }
         Task { await poller?.restart() }
     }
 
-    /// Call after email, password or country change: drop the token and restart polling.
+    private var notConfiguredError: APIError {
+        settings.signInMethod == .oauth ? .signInRequired : .missingCredentials
+    }
+
+    /// Stores the refresh token from a completed OAuth sign-in and starts using it.
+    func didSignIn(with tokens: OAuthTokens) throws {
+        guard let refreshToken = tokens.refreshToken, !refreshToken.isEmpty else {
+            throw APIError.decoding("token response has no refresh_token")
+        }
+        try settings.setRefreshToken(refreshToken)
+        settings.signInMethod = .oauth
+        lastError = nil
+        credentialsDidChange()
+    }
+
+    /// Ends the OBI session (best effort), deletes the refresh token and stops polling.
+    func signOut() async throws {
+        let token = try settings.refreshToken()
+        try settings.setRefreshToken(nil)
+        credentialsDidChange()
+        if let token { await oauth.logout(refreshToken: token) }
+    }
+
+    /// Call after email, password, country or sign-in changes: drop the token and restart polling.
     func credentialsDidChange() {
         Task {
             await auth.invalidate()
@@ -103,7 +140,7 @@ final class AppModel {
     /// Loads readings older than the oldest stored one, back to the start of `from`'s day.
     func importHistory(from: Date) {
         guard settings.isConfigured else {
-            historyImport = .failed(APIError.missingCredentials.localizedDescription)
+            historyImport = .failed(notConfiguredError.localizedDescription)
             return
         }
         guard historyTask == nil else { return }

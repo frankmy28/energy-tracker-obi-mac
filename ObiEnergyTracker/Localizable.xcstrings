@@ -141,6 +141,16 @@
         }
       }
     },
+    "Email and password": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E-Mail und Passwort"
+          }
+        }
+      }
+    },
     "Email or password is missing. Open Settings to enter them.": {
       "localizations": {
         "de": {
@@ -441,12 +451,52 @@
         }
       }
     },
+    "Not signed in": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht angemeldet"
+          }
+        }
+      }
+    },
+    "Not signed in to OBI, or the sign-in has expired. Open Settings and sign in.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht bei OBI angemeldet, oder die Anmeldung ist abgelaufen. Öffne die Einstellungen und melde dich an."
+          }
+        }
+      }
+    },
     "OBI account": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "OBI-Konto"
+          }
+        }
+      }
+    },
+    "OBI login (OAuth2)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OBI-Anmeldung (OAuth2)"
+          }
+        }
+      }
+    },
+    "OBI sign-in failed: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OBI-Anmeldung fehlgeschlagen: %@"
           }
         }
       }
@@ -501,12 +551,32 @@
         }
       }
     },
+    "Opens OBI's login page. The app stores only a sign-in token in your Keychain, not your password.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffnet die Anmeldeseite von OBI. Die App speichert nur ein Anmelde-Token in deinem Schlüsselbund, nicht dein Passwort."
+          }
+        }
+      }
+    },
     "Password": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Passwort"
+          }
+        }
+      }
+    },
+    "Passwords and sign-in tokens are stored only in your Keychain. The OBI API is unofficial and may change.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passwörter und Anmelde-Tokens werden nur in deinem Schlüsselbund gespeichert. Die OBI-API ist inoffiziell und kann sich ändern."
           }
         }
       }
@@ -651,12 +721,82 @@
         }
       }
     },
+    "Sign in again…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erneut anmelden…"
+          }
+        }
+      }
+    },
+    "Sign in with OBI…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit OBI anmelden…"
+          }
+        }
+      }
+    },
+    "Sign in with your OBI account. Your password is not stored by this app.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Melde dich mit deinem OBI-Konto an. Dein Passwort wird von dieser App nicht gespeichert."
+          }
+        }
+      }
+    },
+    "Sign out": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abmelden"
+          }
+        }
+      }
+    },
+    "Sign-in method": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anmeldemethode"
+          }
+        }
+      }
+    },
     "Signal": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Signal"
+          }
+        }
+      }
+    },
+    "Signed in": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Angemeldet"
+          }
+        }
+      }
+    },
+    "Signing in…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anmeldung läuft…"
           }
         }
       }
@@ -751,16 +891,6 @@
         }
       }
     },
-    "The password is stored only in your Keychain. The OBI API is unofficial and may change.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Das Passwort wird nur in deinem Schlüsselbund gespeichert. Die OBI-API ist inoffiziell und kann sich ändern."
-          }
-        }
-      }
-    },
     "The server answered with HTTP %lld.": {
       "localizations": {
         "de": {
@@ -781,6 +911,26 @@
         }
       }
     },
+    "The sign-in answer contained no authorization code.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Antwort der Anmeldung enthielt keinen Autorisierungscode."
+          }
+        }
+      }
+    },
+    "The sign-in answer did not match this request. Please try again.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Antwort der Anmeldung passt nicht zu dieser Anfrage. Bitte versuche es erneut."
+          }
+        }
+      }
+    },
     "Time": {
       "localizations": {
         "de": {
@@ -797,6 +947,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Summe"
+          }
+        }
+      }
+    },
+    "Try again": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erneut versuchen"
           }
         }
       }

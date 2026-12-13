@@ -53,7 +53,12 @@ meter endpoint for the window since the newest stored reading (30-day backfill o
 store inserts only new ones (dedup key `deviceId|epochMillis`, also `@Attribute(.unique)`).
 
 Non-obvious points:
-- **Login User-Agent:** the login endpoint returns 404 unless the User-Agent is the heyOBI app's
+- **Two sign-in methods** (`SignInMethod`, `AuthConfiguration`): OAuth2 (default) and the older
+  email/password login. OBI's Keycloak accepts only the Home Assistant client and its redirect URI
+  (`OAuthConfig`), so `OAuthLoginView` loads the login page in a `WKWebView` and cancels the
+  navigation to that redirect to read the code. Only the refresh token is stored (Keychain); store
+  the rotated one after each refresh (`onRefreshTokenRotated`). `invalid_grant` → `APIError.signInRequired`.
+- **Login User-Agent:** the password login endpoint returns 404 unless the User-Agent is the heyOBI app's
   (`ObiEndpoints.loginUserAgent`); the owner approved that for login only. Data calls send the
   honest `ObiEndpoints.userAgent`. Don't unify them.
 - **Units:** the API returns cumulative **Wh**; everything stored and shown is kWh.

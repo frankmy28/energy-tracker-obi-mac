@@ -30,6 +30,7 @@ struct URLSessionHTTPClient: HTTPClient {
 enum APIError: Error, Equatable, LocalizedError {
     case missingCredentials
     case invalidCredentials
+    case signInRequired
     case http(status: Int)
     case invalidResponse
     case decoding(String)
@@ -40,6 +41,7 @@ enum APIError: Error, Equatable, LocalizedError {
         switch self {
         case .missingCredentials: String(localized: "Email or password is missing. Open Settings to enter them.")
         case .invalidCredentials: String(localized: "Login was rejected. Check email, password and country.")
+        case .signInRequired: String(localized: "Not signed in to OBI, or the sign-in has expired. Open Settings and sign in.")
         case .http(let status): String(localized: "The server answered with HTTP \(status).")
         case .invalidResponse: String(localized: "The server sent an unexpected response.")
         case .decoding(let detail): String(localized: "Could not read the server response (\(detail)).")

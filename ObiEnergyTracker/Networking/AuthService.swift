@@ -6,19 +6,28 @@ struct Credentials: Sendable, Equatable {
     var country: String
 }
 
+/// How to obtain a token: the legacy email/password login, or an OAuth2 refresh token.
+enum AuthConfiguration: Sendable, Equatable {
+    case password(Credentials)
+    case oauth(refreshToken: String)
+}
+
 struct AuthSession: Sendable, Equatable {
     let token: String
     let userId: String
     let expiresAt: Date?
 }
 
-/// Logs in with email/password, keeps the JWT in memory only, and logs in again when it
-/// expires or when a caller reports it was rejected (401/403).
+/// Gets an access token (email/password login, or OAuth2 refresh), keeps it in memory only, and
+/// gets a new one when it expires or when a caller reports it was rejected (401/403).
 actor AuthService {
-    typealias CredentialsProvider = @Sendable () async throws -> Credentials
+    typealias ConfigurationProvider = @Sendable () async throws -> AuthConfiguration
+    /// Called with the new refresh token when Keycloak rotates it; it must be stored.
+    typealias RefreshTokenHandler = @Sendable (String) async -> Void
 
     private let http: HTTPClient
-    private let credentialsProvider: CredentialsProvider
+    private let configurationProvider: ConfigurationProvider
+    private let onRefreshTokenRotated: RefreshTokenHandler
     private let now: @Sendable () -> Date
     /// Treat the token as expired this long before `exp`.
     private let expiryLeeway: TimeInterval = 60
@@ -26,9 +35,15 @@ actor AuthService {
     private var session: AuthSession?
     private var loginTask: Task<AuthSession, Error>?
 
-    init(http: HTTPClient, credentials: @escaping CredentialsProvider, now: @escaping @Sendable () -> Date = { Date() }) {
+    init(
+        http: HTTPClient,
+        configuration: @escaping ConfigurationProvider,
+        onRefreshTokenRotated: @escaping RefreshTokenHandler = { _ in },
+        now: @escaping @Sendable () -> Date = { Date() }
+    ) {
         self.http = http
-        self.credentialsProvider = credentials
+        self.configurationProvider = configuration
+        self.onRefreshTokenRotated = onRefreshTokenRotated
         self.now = now
     }
 
@@ -60,7 +75,35 @@ actor AuthService {
     }
 
     private func performLogin() async throws -> AuthSession {
-        let credentials = try await credentialsProvider()
+        switch try await configurationProvider() {
+        case .password(let credentials): return try await passwordLogin(credentials)
+        case .oauth(let refreshToken): return try await oauthRefresh(refreshToken)
+        }
+    }
+
+    private func oauthRefresh(_ refreshToken: String) async throws -> AuthSession {
+        guard !refreshToken.isEmpty else { throw APIError.signInRequired }
+        Log.auth.info("Refreshing OAuth access token")
+        let tokens = try await OAuthClient(http: http).refresh(refreshToken: refreshToken)
+        if let rotated = tokens.refreshToken, !rotated.isEmpty, rotated != refreshToken {
+            await onRefreshTokenRotated(rotated)
+        }
+        let session = try Self.session(fromAccessToken: tokens.accessToken, expiresIn: tokens.expiresIn, now: now())
+        Log.auth.info("OAuth token refresh succeeded")
+        return session
+    }
+
+    /// Builds a session from an OAuth access token: user id from `accountId`/`sub`, expiry from
+    /// `expires_in` (or the token's `exp`).
+    static func session(fromAccessToken token: String, expiresIn: TimeInterval?, now: Date) throws -> AuthSession {
+        let payload: JWTPayload
+        do { payload = try JWTPayload.decode(token) } catch { throw APIError.decoding("access token is not a JWT") }
+        guard let userId = payload.userId else { throw APIError.decoding("access token has no accountId") }
+        let expiresAt = expiresIn.map { now.addingTimeInterval($0) } ?? payload.expiresAt
+        return AuthSession(token: token, userId: userId, expiresAt: expiresAt)
+    }
+
+    private func passwordLogin(_ credentials: Credentials) async throws -> AuthSession {
         guard !credentials.email.isEmpty, !credentials.password.isEmpty else { throw APIError.missingCredentials }
 
         let request = try ObiEndpoints.login(email: credentials.email, password: credentials.password, country: credentials.country)

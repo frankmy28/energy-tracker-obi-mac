@@ -22,7 +22,7 @@ struct APIClientTests {
     }
 
     private func makeClient(_ http: MockHTTPClient, password: String = "secret") -> (AuthService, ObiAPIClient) {
-        let auth = AuthService(http: http, credentials: { Credentials(email: "me@example.com", password: password, country: "DE") })
+        let auth = AuthService(http: http, configuration: { .password(Credentials(email: "me@example.com", password: password, country: "DE")) })
         return (auth, ObiAPIClient(http: http, auth: auth))
     }
 

@@ -6,14 +6,22 @@ dashboard and in the menu bar.
 
 > ⚠️ **Unofficial API.** OBI does not document or support this API. The endpoints were reverse
 > engineered by the community (see `docs/api-notes.md`) and may change or stop working at any time.
-> In particular, the reference integration has moved to OAuth2; the email/password login this app
-> uses could be switched off by OBI without notice. Use at your own risk, for personal use only.
+> OBI's OAuth2 login only accepts the client registered for Home Assistant, so this app signs in with
+> that client id and Home Assistant's redirect address (see *Sign-in* below). OBI could block this, or
+> switch off the older email/password login, without notice. Use at your own risk, for personal use only.
 
 ## Features
 
-- **Settings** (⌘,): email, password, country (default `DE`), poll interval (default 300 s, min 60 s).
-  The password is stored only in the macOS Keychain. **Test connection** saves, logs in and reads
-  your bridge/sensor.
+- **Settings** (⌘,): sign-in method, poll interval (default 300 s, min 60 s), language.
+  **Test connection** saves, signs in and reads your bridge/sensor.
+- **Sign-in**, two methods:
+  - **OBI login (OAuth2)**, the default: OBI's own login page opens in a sheet (Authorization Code +
+    PKCE against `auth.obi.com`). Only the resulting refresh token is kept, in the Keychain; the app
+    never sees your password. Keycloak accepts only Home Assistant's redirect address
+    (`https://my.home-assistant.io/redirect/oauth`), so the sheet intercepts that redirect and never
+    loads it. **Sign out** ends the OBI session and deletes the token.
+  - **Email and password**, the older login: email, password (Keychain only) and country
+    (default `DE`). Installs that already used it keep it until you switch.
 - **Polling** every interval with exponential backoff on network errors. The first run backfills
   30 days; later runs fetch only the gap since the newest stored reading. Readings are deduplicated
   by device and timestamp.
@@ -49,7 +57,8 @@ your own team under *Signing & Capabilities*.
 
 1. Select the **ObiEnergyTracker** scheme and **My Mac**, then press **⌘R**.
 2. Open **Settings** (⌘, or from the menu bar bolt icon).
-3. Enter your heyOBI email and password, keep country `DE` unless your account is elsewhere.
+3. Leave **Sign-in method** on **OBI login (OAuth2)**, click **Sign in with OBI…** and log in on
+   OBI's page. (Or choose **Email and password** and enter your heyOBI login.)
 4. Click **Test connection**. On success polling starts immediately.
 
 Data lives in the app's sandbox container

@@ -8,12 +8,40 @@ struct SettingsView: View {
         @Bindable var settings = model.settings
         Form {
             Section("OBI account") {
-                TextField("Email", text: $settings.email)
-                    .textContentType(.username)
-                SecureField("Password", text: $viewModel.passwordInput,
-                            prompt: Text(settings.hasPassword ? "Stored in Keychain – type to replace" : "Required"))
-                    .textContentType(.password)
-                TextField("Country", text: $settings.country, prompt: Text("DE"))
+                Picker("Sign-in method", selection: $settings.signInMethod) {
+                    ForEach(SignInMethod.allCases) { method in
+                        Text(method.title).tag(method)
+                    }
+                }
+                switch settings.signInMethod {
+                case .oauth:
+                    LabeledContent("Status") {
+                        if settings.hasRefreshToken {
+                            Label("Signed in", systemImage: "checkmark.circle.fill").foregroundStyle(.green)
+                        } else {
+                            Text("Not signed in").foregroundStyle(.secondary)
+                        }
+                    }
+                    HStack {
+                        Button(settings.hasRefreshToken ? "Sign in again…" : "Sign in with OBI…") {
+                            viewModel.showingOAuthLogin = true
+                        }
+                        if settings.hasRefreshToken {
+                            Button("Sign out", role: .destructive) {
+                                Task { await viewModel.signOut(model: model) }
+                            }
+                        }
+                    }
+                    Text("Opens OBI's login page. The app stores only a sign-in token in your Keychain, not your password.")
+                        .font(.caption).foregroundStyle(.secondary)
+                case .password:
+                    TextField("Email", text: $settings.email)
+                        .textContentType(.username)
+                    SecureField("Password", text: $viewModel.passwordInput,
+                                prompt: Text(settings.hasPassword ? "Stored in Keychain – type to replace" : "Required"))
+                        .textContentType(.password)
+                    TextField("Country", text: $settings.country, prompt: Text("DE"))
+                }
             }
             Section("Language") {
                 Picker("Language", selection: $viewModel.languagePreference) {
@@ -43,7 +71,7 @@ struct SettingsView: View {
                         .keyboardShortcut(.defaultAction)
                     Button("Test connection") { Task { await viewModel.testConnection(model: model) } }
                         .disabled(viewModel.testState == .running)
-                    if settings.hasPassword {
+                    if settings.signInMethod == .password, settings.hasPassword {
                         Button("Forget password", role: .destructive) { viewModel.forgetPassword(model: model) }
                     }
                 }
@@ -52,11 +80,18 @@ struct SettingsView: View {
                     Label(error, systemImage: "xmark.octagon.fill").foregroundStyle(.red)
                 }
             } footer: {
-                Text("The password is stored only in your Keychain. The OBI API is unofficial and may change.")
+                Text("Passwords and sign-in tokens are stored only in your Keychain. The OBI API is unofficial and may change.")
                     .font(.caption).foregroundStyle(.secondary)
             }
         }
         .formStyle(.grouped)
+        .onChange(of: settings.signInMethod) {
+            viewModel.passwordInput = ""
+            model.credentialsDidChange()
+        }
+        .sheet(isPresented: $viewModel.showingOAuthLogin) {
+            OAuthLoginView().environment(model)
+        }
         .frame(width: 480)
         .fixedSize(horizontal: false, vertical: true)
     }

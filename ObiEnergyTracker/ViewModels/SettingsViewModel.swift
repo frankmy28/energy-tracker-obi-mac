@@ -9,6 +9,7 @@ final class SettingsViewModel {
     }
 
     var passwordInput = ""
+    var showingOAuthLogin = false
     @ObservationIgnored let language: LanguageSettings
     var languagePreference: AppLanguage {
         didSet { language.preference = languagePreference }
@@ -57,6 +58,16 @@ final class SettingsViewModel {
         do {
             try model.settings.setPassword("")
             model.credentialsDidChange()
+        } catch {
+            saveError = error.localizedDescription
+        }
+    }
+
+    func signOut(model: AppModel) async {
+        saveError = nil
+        testState = .idle
+        do {
+            try await model.signOut()
         } catch {
             saveError = error.localizedDescription
         }
