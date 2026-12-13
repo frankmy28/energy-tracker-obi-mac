@@ -18,6 +18,17 @@ final class AppModel {
     private(set) var lastSuccess: Date?
     private(set) var lastError: String?
     private(set) var latestReading: ReadingSnapshot?
+    private(set) var historyImport: HistoryImportState = .idle
+    @ObservationIgnored private var historyTask: Task<Void, Never>?
+
+    enum HistoryImportState: Equatable {
+        case idle
+        case running(HistoryImportProgress?)
+        case finished(String)
+        case failed(String)
+
+        var isRunning: Bool { if case .running = self { true } else { false } }
+    }
 
     init(settings: SettingsStore, container: ModelContainer, http: HTTPClient) {
         self.settings = settings
@@ -89,6 +100,46 @@ final class AppModel {
         return "Connected. Bridge \(status.bridgeId), sensor \(status.deviceId) (\(online))."
     }
 
+    /// Loads readings older than the oldest stored one, back to the start of `from`'s day.
+    func importHistory(from: Date) {
+        guard settings.isConfigured else {
+            historyImport = .failed(APIError.missingCredentials.localizedDescription)
+            return
+        }
+        guard historyTask == nil else { return }
+        let target = Calendar.current.startOfDay(for: from)
+        let before = store.oldestReading()?.timestamp ?? Date()
+        guard target < before else { return }
+        historyImport = .running(nil)
+        let importer = HistoryImporter(source: api, sink: store)
+        let onProgress: @Sendable (HistoryImportProgress) async -> Void = { [weak self] progress in
+            await self?.updateHistoryProgress(progress)
+        }
+        historyTask = Task { [weak self] in
+            do {
+                let result = try await importer.importHistory(from: target, before: before, progress: onProgress)
+                let day = result.reachedDate.formatted(date: .abbreviated, time: .omitted)
+                self?.historyImport = .finished(result.stoppedAtEmptyHistory
+                    ? "Loaded \(result.inserted) readings. OBI has no data before about \(day)."
+                    : "Loaded \(result.inserted) readings back to \(day).")
+            } catch is CancellationError {
+                self?.historyImport = .idle
+            } catch {
+                Log.polling.error("History import failed: \(error.localizedDescription, privacy: .public)")
+                self?.historyImport = .failed(error.localizedDescription)
+            }
+            self?.historyTask = nil
+        }
+    }
+
+    func cancelHistoryImport() {
+        historyTask?.cancel()
+    }
+
+    private func updateHistoryProgress(_ progress: HistoryImportProgress) {
+        if historyImport.isRunning { historyImport = .running(progress) }
+    }
+
     var menuBarTitle: String {
         guard let kwh = latestReading?.meterReadingKwh else { return "OBI" }
         return Formatters.kwh(kwh)
@@ -124,5 +175,10 @@ final class AppModel {
 enum Formatters {
     static func kwh(_ value: Double) -> String {
         value.formatted(.number.precision(.fractionLength(2))) + " kWh"
+    }
+
+    /// Whole kWh, for large values such as yearly projections.
+    static func kwhWhole(_ value: Double) -> String {
+        value.formatted(.number.precision(.fractionLength(0))) + " kWh"
     }
 }

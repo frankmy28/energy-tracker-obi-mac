@@ -18,7 +18,9 @@ dashboard and in the menu bar.
   30 days; later runs fetch only the gap since the newest stored reading. Readings are deduplicated
   by device and timestamp.
 - **Dashboard**: status card (latest reading, feed-in, online state, battery, signal, time since
-  last record), Swift Charts line chart with 24h / 7d / 30d / All, daily consumption list
+  last record), Swift Charts line chart with 24h / 7d / 30d / All or a Custom From/To date range
+  (both days included; a From date older than the stored data offers **Load older data from OBI**,
+  which fetches history backwards in 30-day chunks), daily consumption list
   (last − first reading per local day), and **Export CSV**.
 - **Menu bar**: latest meter reading, online status, Open Dashboard, Refresh Now, Settings, Quit.
 

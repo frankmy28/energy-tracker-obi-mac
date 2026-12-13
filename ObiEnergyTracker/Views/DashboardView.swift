@@ -6,10 +6,12 @@ struct DashboardView: View {
     @Environment(AppModel.self) private var model
     @Query(sort: \Reading.timestamp) private var readings: [Reading]
     @State private var range: TimeRange = .day
+    @State private var customFrom: Date = Calendar.current.date(byAdding: .day, value: -7, to: Date()) ?? Date()
+    @State private var customTo: Date = Date()
     @State private var exportMessage: String?
 
     var body: some View {
-        let viewModel = DashboardViewModel(readings: readings, range: range)
+        let viewModel = DashboardViewModel(readings: readings, range: range, customFrom: customFrom, customTo: customTo)
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 if !model.settings.isConfigured {
@@ -24,13 +26,23 @@ struct DashboardView: View {
                 }
                 StatusCardView(latest: readings.last, device: model.device, lastSuccess: model.lastSuccess, isPolling: model.isPolling)
 
-                Picker("Range", selection: $range) {
-                    ForEach(TimeRange.allCases) { Text($0.rawValue).tag($0) }
-                }
-                .pickerStyle(.segmented)
-                .labelsHidden()
-                .frame(maxWidth: 320)
+                HStack(spacing: 16) {
+                    Picker("Range", selection: $range) {
+                        ForEach(TimeRange.allCases) { Text($0.rawValue).tag($0) }
+                    }
+                    .pickerStyle(.segmented)
+                    .labelsHidden()
+                    .frame(maxWidth: 380)
 
+                    if range == .custom {
+                        DateRangePicker(from: $customFrom, to: $customTo)
+                    }
+                }
+                if range == .custom {
+                    HistoryImportBar(from: customFrom, oldestStored: readings.first?.timestamp)
+                }
+
+                RangeSummaryView(summary: viewModel.summary)
                 MeterChartView(points: viewModel.chartPoints)
                 DailyConsumptionListView(days: viewModel.dailyConsumption, total: viewModel.totalInRange)
             }
@@ -57,6 +69,73 @@ struct DashboardView: View {
             Button("OK") { exportMessage = nil }
         } message: {
             Text(exportMessage ?? "")
+        }
+    }
+}
+
+/// Two date pickers (whole days, both inclusive). Each limits the other so From never passes To.
+struct DateRangePicker: View {
+    /// Earliest selectable day. Older data can be loaded from OBI on demand, so this is not tied
+    /// to what is stored locally.
+    static let earliestSelectable = DateComponents(calendar: .current, year: 2020, month: 1, day: 1).date ?? .distantPast
+
+    @Binding var from: Date
+    @Binding var to: Date
+
+    var body: some View {
+        let lowerBound = min(Self.earliestSelectable, from)
+        let today = max(Date(), to)
+        HStack(spacing: 8) {
+            DatePicker("From", selection: $from, in: Self.ordered(lowerBound, to), displayedComponents: .date)
+            DatePicker("To", selection: $to, in: Self.ordered(from, today), displayedComponents: .date)
+        }
+        .datePickerStyle(.compact)
+        .fixedSize()
+    }
+
+    /// A closed range that never traps, whatever order the bounds come in.
+    static func ordered(_ a: Date, _ b: Date) -> ClosedRange<Date> {
+        min(a, b)...max(a, b)
+    }
+}
+
+/// Offers to fetch readings older than the oldest stored one when the From date asks for them.
+private struct HistoryImportBar: View {
+    @Environment(AppModel.self) private var model
+    let from: Date
+    let oldestStored: Date?
+
+    var body: some View {
+        let needsOlder = oldestStored.map { Calendar.current.startOfDay(for: from) < $0 } ?? false
+        switch model.historyImport {
+        case .running(let progress):
+            HStack(spacing: 8) {
+                ProgressView().controlSize(.small)
+                if let progress {
+                    Text("Loading older data… reached \(progress.reachedDate.formatted(date: .abbreviated, time: .omitted)), \(progress.insertedSoFar) readings so far")
+                } else {
+                    Text("Loading older data…")
+                }
+                Button("Cancel") { model.cancelHistoryImport() }
+            }
+            .font(.callout)
+        case .finished(let message) where !needsOlder:
+            Label(message, systemImage: "checkmark.circle").font(.callout).foregroundStyle(.secondary)
+        case .failed(let message):
+            HStack {
+                Label("Loading older data failed: \(message)", systemImage: "exclamationmark.triangle").foregroundStyle(.orange)
+                if needsOlder { Button("Retry") { model.importHistory(from: from) } }
+            }
+            .font(.callout)
+        default:
+            if needsOlder, let oldestStored {
+                HStack(spacing: 8) {
+                    Text("Stored data starts \(oldestStored.formatted(date: .abbreviated, time: .omitted)).")
+                        .foregroundStyle(.secondary)
+                    Button("Load older data from OBI") { model.importHistory(from: from) }
+                }
+                .font(.callout)
+            }
         }
     }
 }
@@ -144,6 +223,40 @@ private struct StatusItem<Content: View>: View {
 extension StatusItem where Content == Text {
     init(title: String, value: String) {
         self.init(title: title) { Text(value) }
+    }
+}
+
+struct RangeSummaryView: View {
+    let summary: RangeSummary?
+
+    var body: some View {
+        GroupBox {
+            if let summary {
+                Grid(alignment: .leading, horizontalSpacing: 24, verticalSpacing: 8) {
+                    GridRow {
+                        StatusItem(title: "Start") { reading(summary.startKwh, at: summary.startDate) }
+                        StatusItem(title: "End") { reading(summary.endKwh, at: summary.endDate) }
+                        StatusItem(title: "Consumed", value: Formatters.kwh(summary.consumedKwh))
+                        StatusItem(title: "Per day", value: summary.perDayKwh.map(Formatters.kwh) ?? "–")
+                        StatusItem(title: "Per year (projected)", value: summary.perYearKwh.map(Formatters.kwhWhole) ?? "–")
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(4)
+            } else {
+                Text("No readings in this range.").foregroundStyle(.secondary).frame(maxWidth: .infinity)
+            }
+        } label: {
+            Text("Selected range")
+        }
+    }
+
+    private func reading(_ kwh: Double, at date: Date) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text(Formatters.kwh(kwh))
+            Text(date.formatted(date: .abbreviated, time: .shortened))
+                .font(.caption).foregroundStyle(.secondary)
+        }
     }
 }
 

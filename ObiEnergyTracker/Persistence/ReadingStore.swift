@@ -33,6 +33,12 @@ final class SwiftDataReadingStore: ReadingSink {
         return try? context.fetch(descriptor).first
     }
 
+    func oldestReading() -> Reading? {
+        var descriptor = FetchDescriptor<Reading>(sortBy: [SortDescriptor(\.timestamp)])
+        descriptor.fetchLimit = 1
+        return try? context.fetch(descriptor).first
+    }
+
     /// Inserts only readings whose (device, timestamp) is not stored yet. Returns how many were added.
     func insert(_ snapshots: [ReadingSnapshot]) async throws -> Int {
         guard let first = snapshots.min(by: { $0.timestamp < $1.timestamp }),

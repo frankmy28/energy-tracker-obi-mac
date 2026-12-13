@@ -68,6 +68,8 @@ final class MockSource: EnergyDataSource, @unchecked Sendable {
     var device = DeviceStatus(bridgeId: "bridge-1", deviceId: "sensor-1", batteryLevel: 80, isOnline: true,
                               connectionStrength: "-60", lastRecordReceivedAt: nil, rawSensorJSON: "{}")
     var records: [MeterRecord] = []
+    /// When set, answers meter requests per window instead of returning `records`.
+    var meterHandler: ((Date, Int) -> [MeterRecord])?
     /// Errors thrown by the next calls to fetchDeviceStatus, in order.
     var failures: [Error] = []
     private(set) var meterCalls: [(start: Date, minutes: Int)] = []
@@ -82,7 +84,7 @@ final class MockSource: EnergyDataSource, @unchecked Sendable {
     func fetchMeterRecords(bridgeId: String, deviceId: String, start: Date, minutes: Int) async throws -> [MeterRecord] {
         lock.withLock {
             meterCalls.append((start, minutes))
-            return records
+            return meterHandler?(start, minutes) ?? records
         }
     }
 }

@@ -99,6 +99,10 @@ Response: a **list of records** (or a single object in older shapes). Each recor
 - `time` (fallback `recordedAt`): ISO‑8601 timestamp
 - Legacy shape: record without `measure`, with `energy` or `value` key.
 
+Older history: the app requests past windows of at most 30 days each
+(`<start>/PT43200M`), walking backwards, and stops after 3 empty windows in a row. The repo only
+ever requests windows ending "now", so how far back OBI keeps data is not documented.
+
 ## 4. Get hourly data
 
 `GET {energyBaseUrl}/historical-data/{bridgeId}/{deviceId}/hourly`

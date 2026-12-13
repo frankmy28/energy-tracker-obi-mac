@@ -37,7 +37,8 @@ enum SnapshotBuilder {
     /// Joins `energy` and `negative_energy` records by timestamp into one reading each (Wh → kWh).
     /// Device status (battery, online, signal) is only known for "now", so it is attached to the
     /// newest reading of the batch; older backfilled readings leave it empty.
-    static func build(records: [MeterRecord], device: DeviceStatus) -> [ReadingSnapshot] {
+    /// Pass `attachStatus: false` for historical imports, where the current status does not apply.
+    static func build(records: [MeterRecord], device: DeviceStatus, attachStatus: Bool = true) -> [ReadingSnapshot] {
         let groups = Dictionary(grouping: records, by: \.time).sorted { $0.key < $1.key }
         let lastIndex = groups.count - 1
         return groups.enumerated().compactMap { index, entry in
@@ -52,7 +53,7 @@ enum SnapshotBuilder {
                 feedInKwh: feedIn.map { $0.valueWh / 1000 },
                 rawJSON: "{\"meter\":\(meterJSON)}"
             )
-            if index == lastIndex {
+            if attachStatus, index == lastIndex {
                 snapshot.batteryLevel = device.batteryLevel
                 snapshot.isOnline = device.isOnline
                 snapshot.connectionStrength = device.connectionStrength
