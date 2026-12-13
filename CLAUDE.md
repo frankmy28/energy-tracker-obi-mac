@@ -11,7 +11,9 @@ plus a menu bar extra. UI in English and German.
 Project rules set by the owner:
 - Apple frameworks only (URLSession, SwiftData, Swift Charts, Security, AppKit). No third-party
   packages without asking. XcodeGen is a build-time tool only.
-- Never push to GitHub; commit locally only when asked.
+- The repo is public on GitHub (`origin` = `frankmy28/energy-tracker-obi-mac`, branch `main`).
+  Commit and push only when asked, and keep anything private (local data, `reference/`,
+  credentials) out of it.
 - `reference/` holds the Home Assistant integration the API was learned from. It is git-ignored
   research material: read it, never copy code from it or ship it.
 - `docs/api-notes.md` is the source of truth for endpoints, headers and JSON fields. Update it when
