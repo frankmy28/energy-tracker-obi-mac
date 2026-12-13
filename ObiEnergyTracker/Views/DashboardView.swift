@@ -5,13 +5,14 @@ import SwiftUI
 struct DashboardView: View {
     @Environment(AppModel.self) private var model
     @Query(sort: \Reading.timestamp) private var readings: [Reading]
-    @State private var range: TimeRange = .day
-    @State private var customFrom: Date = Calendar.current.date(byAdding: .day, value: -7, to: Date()) ?? Date()
-    @State private var customTo: Date = Date()
+    /// Default: the last 7 days including today.
+    @State private var start: Date = Calendar.current.date(byAdding: .day, value: -6, to: Calendar.current.startOfDay(for: Date())) ?? Date()
+    @State private var preset: RangePreset = .week
+    @State private var customEnd: Date = Calendar.current.startOfDay(for: Date())
     @State private var exportMessage: String?
 
     var body: some View {
-        let viewModel = DashboardViewModel(readings: readings, range: range, customFrom: customFrom, customTo: customTo)
+        let viewModel = DashboardViewModel(readings: readings, start: start, preset: preset, customEnd: customEnd)
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 if !model.settings.isConfigured {
@@ -26,21 +27,8 @@ struct DashboardView: View {
                 }
                 StatusCardView(latest: readings.last, device: model.device, lastSuccess: model.lastSuccess, isPolling: model.isPolling)
 
-                HStack(spacing: 16) {
-                    Picker("Range", selection: $range) {
-                        ForEach(TimeRange.allCases) { Text($0.rawValue).tag($0) }
-                    }
-                    .pickerStyle(.segmented)
-                    .labelsHidden()
-                    .frame(maxWidth: 380)
-
-                    if range == .custom {
-                        DateRangePicker(from: $customFrom, to: $customTo)
-                    }
-                }
-                if range == .custom {
-                    HistoryImportBar(from: customFrom, oldestStored: readings.first?.timestamp)
-                }
+                RangeControls(start: $start, preset: $preset, customEnd: $customEnd)
+                HistoryImportBar(from: start, oldestStored: readings.first?.timestamp)
 
                 RangeSummaryView(summary: viewModel.summary)
                 MeterChartView(points: viewModel.chartPoints)
@@ -73,24 +61,50 @@ struct DashboardView: View {
     }
 }
 
-/// Two date pickers (whole days, both inclusive). Each limits the other so From never passes To.
-struct DateRangePicker: View {
+/// Start date, then Day / 7 Days / Month / Custom, then an End date picker for Custom only.
+struct RangeControls: View {
     /// Earliest selectable day. Older data can be loaded from OBI on demand, so this is not tied
     /// to what is stored locally.
     static let earliestSelectable = DateComponents(calendar: .current, year: 2020, month: 1, day: 1).date ?? .distantPast
 
-    @Binding var from: Date
-    @Binding var to: Date
+    @Binding var start: Date
+    @Binding var preset: RangePreset
+    @Binding var customEnd: Date
 
     var body: some View {
-        let lowerBound = min(Self.earliestSelectable, from)
-        let today = max(Date(), to)
-        HStack(spacing: 8) {
-            DatePicker("From", selection: $from, in: Self.ordered(lowerBound, to), displayedComponents: .date)
-            DatePicker("To", selection: $to, in: Self.ordered(from, today), displayedComponents: .date)
+        let calendar = Calendar.current
+        let today = calendar.startOfDay(for: Date())
+        let minimumEnd = DateRangeCalculator.minimumCustomEnd(start: start, calendar: calendar)
+
+        HStack(spacing: 16) {
+            DatePicker("Start", selection: $start, in: Self.ordered(min(Self.earliestSelectable, start), max(today, start)),
+                       displayedComponents: .date)
+
+            Picker("Range", selection: $preset) {
+                ForEach(RangePreset.allCases) { Text($0.rawValue).tag($0) }
+            }
+            .pickerStyle(.segmented)
+            .labelsHidden()
+            .fixedSize()
+
+            if preset == .custom {
+                DatePicker("End", selection: $customEnd, in: Self.ordered(minimumEnd, max(today, minimumEnd)),
+                           displayedComponents: .date)
+            }
         }
         .datePickerStyle(.compact)
         .fixedSize()
+        .onChange(of: start) { _, newStart in
+            let minimum = DateRangeCalculator.minimumCustomEnd(start: newStart, calendar: calendar)
+            if customEnd < minimum { customEnd = minimum }
+        }
+        .onChange(of: preset) { oldPreset, newPreset in
+            guard newPreset == .custom, oldPreset != .custom else { return }
+            // Keep showing the same days when switching to Custom.
+            let shown = DateRangeCalculator.interval(start: start, preset: oldPreset, customEnd: customEnd, calendar: calendar)
+            customEnd = max(DateRangeCalculator.lastDay(of: shown, calendar: calendar),
+                            DateRangeCalculator.minimumCustomEnd(start: start, calendar: calendar))
+        }
     }
 
     /// A closed range that never traps, whatever order the bounds come in.

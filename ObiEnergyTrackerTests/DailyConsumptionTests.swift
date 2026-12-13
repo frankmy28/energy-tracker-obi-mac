@@ -51,15 +51,7 @@ struct DailyConsumptionTests {
         #expect(days.first?.kwh == 0)
     }
 
-    @Test func dashboardRangeFilterAndDownsample() {
-        let now = date("2026-12-10T12:00:00Z")
-        let readings: [any ReadingRecord] = (0..<48).map { hour in
-            ReadingSnapshot(timestamp: now.addingTimeInterval(Double(-hour) * 3600), deviceId: "s", meterReadingKwh: Double(1000 - hour))
-        }
-        let vm = DashboardViewModel(readings: readings, range: .day, now: now)
-        #expect(vm.samplesInRange.count == 25) // 0...24 hours back inclusive
-        #expect(DashboardViewModel(readings: readings, range: .all, now: now).samplesInRange.count == 48)
-
+    @Test func downsampleKeepsEndsAndLimitsPoints() {
         let many = (0..<5000).map { MeterSample(timestamp: Date(timeIntervalSince1970: Double($0)), kwh: Double($0)) }
         let down = DashboardViewModel.downsample(many, maxPoints: 1000)
         #expect(down.count <= 1001)
@@ -68,58 +60,62 @@ struct DailyConsumptionTests {
     }
 }
 
-struct CustomDateRangeTests {
+struct DateRangeTests {
     private var berlin: Calendar {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = TimeZone(identifier: "Europe/Berlin")!
         return calendar
     }
 
-    private func readings(_ isos: [String]) -> [any ReadingRecord] {
-        isos.enumerated().map { index, iso in
-            ReadingSnapshot(timestamp: date(iso), deviceId: "s", meterReadingKwh: Double(100 + index))
+    /// Midnight in Berlin on the given day of December 2026, or another month.
+    private func berlinDay(_ day: Int, month: Int = 12, year: Int = 2026) -> Date {
+        DateComponents(calendar: berlin, year: year, month: month, day: day).date!
+    }
+
+    private func interval(_ preset: RangePreset, start: Date, end: Date? = nil) -> Range<Date> {
+        DateRangeCalculator.interval(start: start, preset: preset, customEnd: end ?? start, calendar: berlin)
+    }
+
+    @Test func presetsRunFromStartOfStartDayToEndOfLastDay() {
+        let start = berlinDay(1).addingTimeInterval(15 * 3600) // time of day is ignored
+        #expect(interval(.day, start: start) == berlinDay(1)..<berlinDay(2))
+        #expect(interval(.week, start: start) == berlinDay(1)..<berlinDay(8))
+        #expect(interval(.month, start: start) == berlinDay(1)..<berlinDay(1, month: 1, year: 2027))
+        #expect(interval(.month, start: berlinDay(15, month: 2)) == berlinDay(15, month: 2)..<berlinDay(15, month: 3))
+    }
+
+    @Test func customIncludesEndDayAndIsAtLeastTwoDays() {
+        #expect(interval(.custom, start: berlinDay(1), end: berlinDay(4).addingTimeInterval(3600)) == berlinDay(1)..<berlinDay(5))
+        // End before or on the start day is raised to start + 1 day.
+        #expect(interval(.custom, start: berlinDay(10), end: berlinDay(3)) == berlinDay(10)..<berlinDay(12))
+        #expect(interval(.custom, start: berlinDay(10), end: berlinDay(10)) == berlinDay(10)..<berlinDay(12))
+        #expect(DateRangeCalculator.minimumCustomEnd(start: berlinDay(10).addingTimeInterval(5000), calendar: berlin) == berlinDay(11))
+        #expect(DateRangeCalculator.lastDay(of: berlinDay(1)..<berlinDay(8), calendar: berlin) == berlinDay(7))
+    }
+
+    @Test func dashboardFiltersReadingsToTheInterval() {
+        let readings: [any ReadingRecord] = [
+            berlinDay(1).addingTimeInterval(-1), berlinDay(1), berlinDay(4).addingTimeInterval(12 * 3600),
+            berlinDay(8).addingTimeInterval(-1), berlinDay(8),
+        ].enumerated().map { index, time in
+            ReadingSnapshot(timestamp: time, deviceId: "s", meterReadingKwh: Double(100 + index))
         }
-    }
-
-    @Test func includesBothEndDaysInFull() {
-        let all = readings([
-            "2026-12-01T22:59:00Z", // Dec 1 23:59 Berlin: before range
-            "2026-12-01T23:00:00Z", // Dec 2 00:00 Berlin: first included
-            "2026-12-03T12:00:00Z",
-            "2026-12-04T22:59:59Z", // Dec 4 23:59:59 Berlin: last included
-            "2026-12-04T23:00:00Z", // Dec 5 00:00 Berlin: after range
-        ])
-        // Pickers return arbitrary times of day; only the dates count.
-        let vm = DashboardViewModel(readings: all, range: .custom,
-                                    customFrom: date("2026-12-02T15:30:00Z"), customTo: date("2026-12-04T08:00:00Z"),
-                                    calendar: berlin)
-        #expect(vm.samplesInRange.map(\.kwh) == [101, 102, 103])
-        #expect(vm.dailyConsumption.map(\.day) == [
-            berlin.startOfDay(for: date("2026-12-04T12:00:00Z")),
-            berlin.startOfDay(for: date("2026-12-03T12:00:00Z")),
-            berlin.startOfDay(for: date("2026-12-02T12:00:00Z")),
-        ])
-    }
-
-    @Test func swappedBoundsAndSingleDayWork() {
-        let all = readings(["2026-12-03T08:00:00Z", "2026-12-03T18:00:00Z", "2026-12-04T08:00:00Z"])
-        let swapped = DashboardViewModel(readings: all, range: .custom,
-                                         customFrom: date("2026-12-04T10:00:00Z"), customTo: date("2026-12-03T10:00:00Z"),
-                                         calendar: berlin)
-        #expect(swapped.samplesInRange.count == 3)
-        let oneDay = DashboardViewModel(readings: all, range: .custom,
-                                        customFrom: date("2026-12-03T20:00:00Z"), customTo: date("2026-12-03T01:00:00Z"),
-                                        calendar: berlin)
-        #expect(oneDay.samplesInRange.count == 2)
-        #expect(oneDay.totalInRange == 1)
+        let week = DashboardViewModel(readings: readings, start: berlinDay(1), preset: .week, calendar: berlin)
+        #expect(week.samplesInRange.map(\.kwh) == [101, 102, 103])
+        let day = DashboardViewModel(readings: readings, start: berlinDay(1), preset: .day, calendar: berlin)
+        #expect(day.samplesInRange.map(\.kwh) == [101])
+        let custom = DashboardViewModel(readings: readings, start: berlinDay(4), preset: .custom, customEnd: berlinDay(8), calendar: berlin)
+        #expect(custom.samplesInRange.map(\.kwh) == [102, 103, 104])
+        #expect(custom.dailyConsumption.count == 3)
     }
 
     @Test func orderedRangeNeverTraps() {
-        let a = date("2026-12-04T10:00:00Z"), b = date("2026-12-03T10:00:00Z")
-        #expect(DateRangePicker.ordered(a, b) == b...a)
-        #expect(DateRangePicker.ordered(b, a) == b...a)
+        let a = berlinDay(4), b = berlinDay(3)
+        #expect(RangeControls.ordered(a, b) == b...a)
+        #expect(RangeControls.ordered(b, a) == b...a)
     }
 }
+
 
 struct RangeSummaryTests {
     private func sample(_ iso: String, _ kwh: Double) -> MeterSample {
@@ -152,15 +148,19 @@ struct RangeSummaryTests {
     }
 
     @Test func dashboardSummaryFollowsSelectedRange() throws {
-        let now = date("2026-12-10T12:00:00Z")
-        let readings: [any ReadingRecord] = (0...96).map { hour in
-            ReadingSnapshot(timestamp: now.addingTimeInterval(Double(-hour) * 3600), deviceId: "s", meterReadingKwh: Double(1_000 - hour) * 0.5)
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "UTC")!
+        let start = date("2026-12-01T00:00:00Z")
+        // One reading per hour for 10 days, 0.5 kWh per hour.
+        let readings: [any ReadingRecord] = (0..<240).map { hour in
+            ReadingSnapshot(timestamp: start.addingTimeInterval(Double(hour) * 3600), deviceId: "s", meterReadingKwh: 1_000 + Double(hour) * 0.5)
         }
-        let day = try #require(DashboardViewModel(readings: readings, range: .day, now: now).summary)
-        #expect(day.consumedKwh == 12) // 24 h × 0.5 kWh
-        #expect(day.perDayKwh == 12)
-        let all = try #require(DashboardViewModel(readings: readings, range: .all, now: now).summary)
-        #expect(all.consumedKwh == 48)
-        #expect(all.perDayKwh == 12)
+        let day = try #require(DashboardViewModel(readings: readings, start: start, preset: .day, calendar: calendar).summary)
+        #expect(day.startKwh == 1_000)
+        #expect(day.consumedKwh == 11.5) // 00:00 → 23:00
+        #expect(abs(try #require(day.perDayKwh) - 12) < 1e-9)
+        let week = try #require(DashboardViewModel(readings: readings, start: start, preset: .week, calendar: calendar).summary)
+        #expect(week.consumedKwh == 83.5) // 7 × 24 − 1 hours
+        #expect(abs(try #require(week.perYearKwh) - 12 * 365) < 1e-6)
     }
 }
